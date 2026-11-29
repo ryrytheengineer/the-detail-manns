@@ -28,7 +28,7 @@ export function Process() {
         {/* The photo, cut on the rake and faded into the page on the left. */}
         <div className="grain absolute inset-0 overflow-hidden" style={{ clipPath: cut }}>
           {/* The real van, parked on a customer's street. Pushed right so it clears the headline. */}
-          <div className="absolute inset-y-0 left-0 right-0 md:left-[24%]">
+          <div className="absolute inset-y-0 left-0 right-0 md:left-[24%] md:[mask-image:linear-gradient(to_right,transparent_0%,black_38%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_38%)]">
             <RawPhoto
               src="/images/van-front.jpg"
               alt="The Detail Manns van parked outside a row of homes: black with amber and white striping, the name and phone number on the side"
@@ -36,7 +36,7 @@ export function Process() {
               position="50% 52%"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent md:from-24% md:via-ink/25 md:via-42% md:to-58%" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent md:from-10% md:via-ink/30 md:via-30% md:to-50%" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent" />
         </div>
 

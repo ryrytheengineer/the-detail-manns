@@ -24,11 +24,13 @@ export function Hero() {
 
   return (
     <section className="relative isolate h-[100svh] min-h-[36rem] overflow-hidden bg-ink">
-      {/* Footage, cut on the rake. Pushed right on wide screens so the van clears the headline. */}
+      {/* Footage, cut on the rake. Pushed right on wide screens so the van clears the
+          headline; its own left edge is masked out so it dissolves into the black
+          with no visible seam. */}
       <div className="absolute inset-0 -z-10" style={{ clipPath: cut }}>
         <Wipe onLoad delay={0.05} className="grain h-full w-full">
           <motion.div
-            className="absolute inset-y-0 left-0 right-0 md:left-[19%] md:-right-[19%]"
+            className="absolute inset-y-0 left-0 right-0 md:left-[19%] md:-right-[19%] md:[mask-image:linear-gradient(to_right,transparent_0%,black_38%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_38%)]"
             initial={reduce ? false : { scale: 1.08 }}
             animate={{ scale: 1 }}
             transition={{ duration: 2.6, ease, delay: 0.05 }}
@@ -37,7 +39,7 @@ export function Hero() {
           </motion.div>
           {/* Legibility: nav at the top, type at the left and bottom. */}
           <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/75 to-transparent" />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-ink from-16% via-ink/35 via-40% to-transparent to-60% md:block" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-ink/80 from-10% to-transparent to-45% md:block" />
           <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-ink via-ink/70 to-transparent md:h-[30%] md:via-ink/40" />
         </Wipe>
       </div>
