@@ -17,8 +17,12 @@ export const sizes: { value: Size; label: string }[] = [
   { value: "truck", label: "Truck" },
 ];
 
-/** One priced line: a price for each vehicle size. */
-export type Rate = { name: string; note?: string } & Record<Size, number>;
+/**
+ * One priced line: a price for each vehicle size. Paint correction and
+ * ceramic coating are sold together with a detail, so each of their lines
+ * says which one it is built on (`base`).
+ */
+export type Rate = { name: string; note?: string; base?: "exterior" | "full" } & Record<Size, number>;
 
 /** An extra with a single price, or a range, as printed on the price list. */
 export type AddOn = { name: string; note?: string; price: string };
@@ -90,10 +94,10 @@ export const services: Service[] = [
     photo: "exteriorBlackSuv",
     clip: "blackPickup",
     rates: [
-      { name: "Exterior detail + 1-step correction", note: ONE_STEP, sedan: 450, suv: 525, truck: 600 },
-      { name: "Exterior detail + 2-step correction", note: TWO_STEP, sedan: 650, suv: 775, truck: 875 },
-      { name: "Full detail + 1-step correction", note: ONE_STEP, sedan: 575, suv: 650, truck: 725 },
-      { name: "Full detail + 2-step correction", note: TWO_STEP, sedan: 775, suv: 900, truck: 1000 },
+      { name: "Exterior detail + 1-step correction", base: "exterior", note: ONE_STEP, sedan: 450, suv: 525, truck: 600 },
+      { name: "Exterior detail + 2-step correction", base: "exterior", note: TWO_STEP, sedan: 650, suv: 775, truck: 875 },
+      { name: "Full detail + 1-step correction", base: "full", note: ONE_STEP, sedan: 575, suv: 650, truck: 725 },
+      { name: "Full detail + 2-step correction", base: "full", note: TWO_STEP, sedan: 775, suv: 900, truck: 1000 },
     ],
   },
   {
@@ -115,10 +119,10 @@ export const services: Service[] = [
       ],
     },
     rates: [
-      { name: "Exterior detail + 1-step + ceramic coat", note: ONE_STEP_COAT, sedan: 800, suv: 900, truck: 1000 },
-      { name: "Exterior detail + 2-step + ceramic coat", note: TWO_STEP_COAT, sedan: 1000, suv: 1150, truck: 1300 },
-      { name: "Full detail + 1-step + ceramic coat", note: ONE_STEP_COAT, sedan: 900, suv: 1025, truck: 1150 },
-      { name: "Full detail + 2-step + ceramic coat", note: TWO_STEP_COAT, sedan: 1100, suv: 1275, truck: 1450 },
+      { name: "Exterior detail + 1-step + ceramic coat", base: "exterior", note: ONE_STEP_COAT, sedan: 800, suv: 900, truck: 1000 },
+      { name: "Exterior detail + 2-step + ceramic coat", base: "exterior", note: TWO_STEP_COAT, sedan: 1000, suv: 1150, truck: 1300 },
+      { name: "Full detail + 1-step + ceramic coat", base: "full", note: ONE_STEP_COAT, sedan: 900, suv: 1025, truck: 1150 },
+      { name: "Full detail + 2-step + ceramic coat", base: "full", note: TWO_STEP_COAT, sedan: 1100, suv: 1275, truck: 1450 },
     ],
   },
 ];
@@ -198,29 +202,68 @@ export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 /** The lowest price a service starts at (sedan, smallest package). */
 export const fromPrice = (s: { rates: Rate[] }) => `From ${usd(Math.min(...s.rates.map((r) => r.sedan)))}`;
 
-/** Options offered in the booking form. */
+/**
+ * Services offered in the booking form. More than one can be chosen;
+ * interior and exterior together are the full detail.
+ */
 export const quoteServiceOptions = [
   ...services.map((s) => ({ value: s.slug, label: s.name, from: fromPrice(s) as string | null })),
-  { value: fullDetail.slug, label: "Full detail, inside and out", from: fromPrice(fullDetail) as string | null },
   { value: "not-sure", label: "Not sure yet", from: null as string | null },
 ];
 
 /**
- * What the price list says a service costs for a vehicle size: one price,
- * or the lowest and highest package when there are several. Null when the
- * customer has not chosen a service with a listed price.
+ * What the price list says a combination of services costs for a vehicle
+ * size. The list sells them as packages, so the combination is matched to
+ * the package it adds up to:
+ *
+ *   interior + exterior                  the full detail
+ *   paint correction                     comes with an exterior detail
+ *   paint correction + interior          comes with a full detail
+ *   ceramic coating                      includes correction and an exterior detail
+ *   ceramic coating + interior           includes correction and a full detail
+ *
+ * Returns the lowest and highest matching price (they differ when it
+ * depends on a 1-step or 2-step correction) and a few words saying how it
+ * was priced. Null when nothing with a listed price is chosen.
  */
-export function listedPrice(slug: string, size: Size | ""): { min: number; max: number } | null {
+export function listedPrice(
+  chosen: string[],
+  size: Size | "",
+): { min: number; max: number; basis: string } | null {
   if (!size) return null;
-  const rates = slug === fullDetail.slug ? fullDetail.rates : services.find((s) => s.slug === slug)?.rates;
-  if (!rates?.length) return null;
-  const prices = rates.map((r) => r[size]);
-  return { min: Math.min(...prices), max: Math.max(...prices) };
+  const has = (slug: string) => chosen.includes(slug);
+  const rates = (slug: string) => services.find((s) => s.slug === slug)?.rates ?? [];
+  const interior = has("interior");
+  const base = interior ? "full" : "exterior";
+  const withDetail = interior ? "with a full detail" : "with an exterior detail";
+
+  let lines: Rate[];
+  let basis: string;
+  if (has("ceramic-coating")) {
+    lines = rates("ceramic-coating").filter((r) => r.base === base);
+    basis = `ceramic coating ${withDetail}, over a 1-step or 2-step correction`;
+  } else if (has("paint-correction")) {
+    lines = rates("paint-correction").filter((r) => r.base === base);
+    basis = `1-step or 2-step correction ${withDetail}`;
+  } else if (interior && has("exterior")) {
+    lines = fullDetail.rates;
+    basis = "interior and exterior together are the full detail";
+  } else if (interior) {
+    lines = rates("interior");
+    basis = "interior only";
+  } else if (has("exterior")) {
+    lines = rates("exterior");
+    basis = "exterior only";
+  } else {
+    return null;
+  }
+  const prices = lines.map((r) => r[size]);
+  return { min: Math.min(...prices), max: Math.max(...prices), basis };
 }
 
 /** "$125", or "$525 to $900" when it depends on the package. */
-export function listedPriceText(slug: string, size: Size | ""): string | null {
-  const p = listedPrice(slug, size);
+export function listedPriceText(chosen: string[], size: Size | ""): string | null {
+  const p = listedPrice(chosen, size);
   if (!p) return null;
   return p.min === p.max ? usd(p.min) : `${usd(p.min)} to ${usd(p.max)}`;
 }

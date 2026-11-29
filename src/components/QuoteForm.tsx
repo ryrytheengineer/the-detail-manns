@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
-import { listedPriceText, quoteServiceOptions, sizes, type Size } from "@/data/services";
+import { addOns, addOnsNote, listedPrice, listedPriceText, quoteServiceOptions, sizes, type Size } from "@/data/services";
 import {
   BOOKING_STORAGE_KEY,
   emptyBooking,
   longDate,
-  serviceLabel,
+  readBooking,
+  servicesLabel,
   sizeLabel,
   validateBooking,
   type Booking,
@@ -27,7 +28,7 @@ const deposit = `$${site.deposit.amount}`;
  * The last step ends on Stripe's payment page for the deposit.
  */
 const STEPS: { title: string; heading: string; fields: BookingField[] }[] = [
-  { title: "The car", heading: "Which service, and which car?", fields: ["service", "size", "vehicle"] },
+  { title: "The car", heading: "Which services, and which car?", fields: ["services", "size", "vehicle"] },
   { title: "Day and place", heading: "When, and where will the car be?", fields: ["date", "location"] },
   {
     title: "Deposit",
@@ -36,6 +37,8 @@ const STEPS: { title: string; heading: string; fields: BookingField[] }[] = [
   },
 ];
 const ALL: BookingField[] = STEPS.flatMap((s) => s.fields);
+/** The fields that hold a single piece of text (everything except the two lists). */
+type TextField = Exclude<BookingField, "services" | "addOns">;
 
 /** Why the payment page could not be opened. Either way, nothing was charged. */
 type Stopped = "not-connected" | "failed";
@@ -66,16 +69,18 @@ export function QuoteForm() {
     try {
       const raw = window.localStorage.getItem(BOOKING_STORAGE_KEY);
       if (raw) {
-        next = { ...emptyBooking, ...(JSON.parse(raw) as Partial<Booking>) };
-        hadSaved = Object.values(next).some(Boolean);
+        next = readBooking(JSON.parse(raw));
+        hadSaved = Object.values(next).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v)));
       }
     } catch {
       /* storage unavailable: carry on without persistence */
     }
     const query = new URLSearchParams(window.location.search);
     const wanted = query.get("service");
-    if (wanted && quoteServiceOptions.some((o) => o.value === wanted)) {
-      next = { ...next, service: wanted };
+    if (wanted === "full-detail") {
+      next = { ...next, services: ["interior", "exterior"] };
+    } else if (wanted && quoteServiceOptions.some((o) => o.value === wanted)) {
+      next = { ...next, services: [wanted] };
     }
     const unpaid = query.get("deposit") === "cancelled";
     loaded.current = true;
@@ -102,22 +107,38 @@ export function QuoteForm() {
   const errors = validateBooking(fields);
   if (dayTaken && !errors.date) errors.date = "That day was just taken. Choose another open day.";
   const show = (name: BookingField) => (touched[name] ? errors[name] : undefined);
-  const set = (name: BookingField) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const set = (name: TextField) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setFields((f) => ({ ...f, [name]: e.target.value }));
   const blur = (name: BookingField) => () => setTouched((t) => ({ ...t, [name]: true }));
-  const choose = (name: BookingField, value: string) => {
+  const choose = (name: TextField, value: string) => {
     setFields((f) => ({ ...f, [name]: value }));
     setTouched((t) => ({ ...t, [name]: true }));
   };
+  /** Tick or untick a service. "Not sure yet" only stands on its own. */
+  const toggleService = (value: string) => {
+    setFields((f) => {
+      const had = f.services.includes(value);
+      const rest = f.services.filter((v) => v !== value && v !== "not-sure");
+      const services = had ? rest : value === "not-sure" ? ["not-sure"] : [...rest, value];
+      return { ...f, services: quoteServiceOptions.map((o) => o.value).filter((v) => services.includes(v)) };
+    });
+    setTouched((t) => ({ ...t, services: true }));
+  };
+  const toggleAddOn = (name: string) =>
+    setFields((f) => ({
+      ...f,
+      addOns: addOns.map((a) => a.name).filter((n) => (n === name ? !f.addOns.includes(n) : f.addOns.includes(n))),
+    }));
 
-  const service = serviceLabel(fields.service);
+  const service = servicesLabel(fields.services);
   const size = sizeLabel(fields.size);
-  const listed = listedPriceText(fields.service, fields.size);
-  const isRange = Boolean(listed?.includes(" to "));
+  const priced = listedPrice(fields.services, fields.size);
+  const listed = listedPriceText(fields.services, fields.size);
+  const extras = fields.addOns.length ? ", plus add-ons" : "";
 
   function focusField(name: BookingField) {
     const selector =
-      name === "service" || name === "size"
+      name === "services" || name === "size"
         ? `input[name="${name}"]`
         : name === "date"
           ? "[data-day]:not(:disabled)"
@@ -214,8 +235,9 @@ export function QuoteForm() {
   }
 
   const summary: [string, string][] = [
-    ["Service", [service, size].filter(Boolean).join(", ")],
-    ["Listed price", listed ?? "Josh will quote it"],
+    [fields.services.length > 1 ? "Services" : "Service", [service, size].filter(Boolean).join(", ")],
+    ...(fields.addOns.length ? ([["Add-ons", fields.addOns.join(", ")]] as [string, string][]) : []),
+    ["Listed price", listed ? `${listed}${extras}` : "Josh will quote it"],
     ["Day", fields.date ? longDate(fields.date) : ""],
     ["Due now", `${deposit} deposit, taken off the price`],
   ];
@@ -238,8 +260,9 @@ export function QuoteForm() {
               ["Email", fields.email],
               ["Phone", fields.phone || "Not given"],
               ["Vehicle", `${fields.vehicle} (${size})`],
-              ["Service", service],
-              ["Listed price", listed ?? "To be quoted"],
+              ["Services", service],
+              ["Add-ons", fields.addOns.join(", ") || "None"],
+              ["Listed price", listed ? `${listed}${extras}` : "To be quoted"],
               ["Day", longDate(fields.date)],
               ["Location", fields.location],
               ["Details", fields.details || "None"],
@@ -336,7 +359,7 @@ export function QuoteForm() {
     );
   };
 
-  const serviceError = show("service");
+  const serviceError = show("services");
   const sizeError = show("size");
   const dateError = show("date");
   const last = step === STEPS.length - 1;
@@ -388,17 +411,20 @@ export function QuoteForm() {
 
         {step === 0 && (
           <>
-            <fieldset aria-describedby={serviceError ? "q-service-err" : undefined}>
-              <legend className="text-[0.875rem] text-paper/70">Service</legend>
+            <fieldset aria-describedby={serviceError ? "q-services-err" : "q-services-hint"}>
+              <legend className="flex w-full justify-between text-[0.875rem] text-paper/70">
+                <span>Services</span>
+                <span id="q-services-hint">Choose one or more</span>
+              </legend>
               <div className="mt-3 grid grid-cols-2 gap-px border border-paper/20 bg-paper/20">
                 {quoteServiceOptions.map((opt) => (
-                  <label key={opt.value} className={choiceClass}>
+                  <label key={opt.value} className={`${choiceClass} ${opt.value === "not-sure" ? "col-span-2" : ""}`}>
                     <input
-                      type="radio"
-                      name="service"
+                      type="checkbox"
+                      name="services"
                       value={opt.value}
-                      checked={fields.service === opt.value}
-                      onChange={(e) => choose("service", e.target.value)}
+                      checked={fields.services.includes(opt.value)}
+                      onChange={() => toggleService(opt.value)}
                       className="sr-only"
                     />
                     {opt.label}
@@ -407,7 +433,7 @@ export function QuoteForm() {
                 ))}
               </div>
               {serviceError && (
-                <p id="q-service-err" className="mt-2 text-[0.875rem] text-alert">
+                <p id="q-services-err" className="mt-2 text-[0.875rem] text-alert">
                   {serviceError}
                 </p>
               )}
@@ -436,17 +462,17 @@ export function QuoteForm() {
                 </p>
               )}
               <p id="q-price" aria-live="polite" className="mt-3 min-h-[1.5em] text-[0.9375rem] leading-[1.5] text-paper/70">
-                {listed ? (
+                {priced && listed ? (
                   <>
                     <span className="text-paper">
                       {service}, {size}: {listed}
                     </span>{" "}
-                    on the price list{isRange ? ", depending on the package. " : ". "}
-                    <TextLink href={`/services#${fields.service}`} className="text-paper/70">
-                      {isRange ? "See the packages" : "What is included"}
+                    on the price list ({priced.basis}).{" "}
+                    <TextLink href="/services" className="text-paper/70">
+                      See every price
                     </TextLink>
                   </>
-                ) : fields.service === "not-sure" ? (
+                ) : fields.services.includes("not-sure") ? (
                   <>
                     Not sure which service? Book the day and Josh will recommend one.{" "}
                     <TextLink href="/services" className="text-paper/70">
@@ -454,10 +480,46 @@ export function QuoteForm() {
                     </TextLink>
                   </>
                 ) : (
-                  "Choose a service and a size to see the price."
+                  "Choose your services and a size to see the price."
                 )}
               </p>
             </fieldset>
+
+            <details className="group border-y border-paper/20">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[0.9375rem] text-paper [&::-webkit-details-marker]:hidden">
+                <span>
+                  Add-ons <span className="text-paper/60">(optional)</span>
+                </span>
+                <span className="text-[0.875rem] text-paper/70">
+                  {fields.addOns.length ? `${fields.addOns.length} chosen` : ""}
+                  <span aria-hidden className="ml-3 inline-block transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
+                </span>
+              </summary>
+              <ul className="settle pb-4">
+                {addOns.map((a) => (
+                  <li key={a.name}>
+                    <label className="flex cursor-pointer items-start gap-4 py-2.5 text-[0.9375rem] text-paper/80">
+                      <input
+                        type="checkbox"
+                        name="addOns"
+                        value={a.name}
+                        checked={fields.addOns.includes(a.name)}
+                        onChange={() => toggleAddOn(a.name)}
+                        className="tick mt-0.5"
+                      />
+                      <span className="flex-1">
+                        {a.name}
+                        {a.note && <span className="text-paper/55"> ({a.note.toLowerCase()})</span>}
+                      </span>
+                      <span className="meta whitespace-nowrap text-paper">{a.price}</span>
+                    </label>
+                  </li>
+                ))}
+                <li className="pt-2 text-[0.875rem] text-paper/60">{addOnsNote}</li>
+              </ul>
+            </details>
 
             {field("vehicle", "Vehicle year, make and model", { placeholder: "2021 Mazda CX-5", required: true })}
 

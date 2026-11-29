@@ -1,6 +1,6 @@
 import { site } from "@/config/site";
 import { listedPriceText } from "@/data/services";
-import { longDate, serviceLabel, sizeLabel, type Booking } from "./booking";
+import { longDate, servicesLabel, sizeLabel, type Booking } from "./booking";
 import { depositPolicy } from "./policy";
 
 /**
@@ -76,9 +76,10 @@ function details(b: Booking): Record<string, string> {
   return {
     kind: DEPOSIT_KIND,
     date: b.date,
-    service: serviceLabel(b.service),
+    service: servicesLabel(b.services),
+    add_ons: b.addOns.join(", ") || "None",
     size: sizeLabel(b.size),
-    listed_price: listedPriceText(b.service, b.size) ?? "To be quoted",
+    listed_price: listedPriceText(b.services, b.size) ?? "To be quoted",
     vehicle: b.vehicle,
     location: b.location,
     name: b.name,
@@ -94,7 +95,7 @@ function details(b: Booking): Record<string, string> {
  */
 export async function createDepositSession(b: Booking, origin: string): Promise<CheckoutSession> {
   const { amount, currency } = site.deposit;
-  const what = `${serviceLabel(b.service)}, ${sizeLabel(b.size)}`;
+  const what = `${servicesLabel(b.services)}, ${sizeLabel(b.size)}`;
   const meta = details(b);
   return stripe<CheckoutSession>("POST", "/v1/checkout/sessions", {
     mode: "payment",

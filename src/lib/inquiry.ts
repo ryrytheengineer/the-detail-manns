@@ -1,6 +1,6 @@
 import { site } from "@/config/site";
 import { listedPriceText } from "@/data/services";
-import { longDate, serviceLabel, sizeLabel, type Booking } from "./booking";
+import { longDate, servicesLabel, sizeLabel, type Booking } from "./booking";
 
 /**
  * The fallback when the deposit cannot be taken online (Stripe is not
@@ -14,8 +14,9 @@ export function bookingMailto(b: Booking): string {
     `Email: ${b.email}`,
     b.phone ? `Phone: ${b.phone}` : null,
     `Vehicle: ${b.vehicle} (${sizeLabel(b.size)})`,
-    `Service: ${serviceLabel(b.service)}`,
-    `Listed price: ${listedPriceText(b.service, b.size) ?? "To be quoted"}`,
+    `Services: ${servicesLabel(b.services)}`,
+    b.addOns.length ? `Add-ons: ${b.addOns.join(", ")}` : null,
+    `Listed price: ${listedPriceText(b.services, b.size) ?? "To be quoted"}${b.addOns.length ? ", plus add-ons" : ""}`,
     `Requested day: ${b.date ? longDate(b.date) : "No preference given"}`,
     `Vehicle location: ${b.location}`,
     `Will empty the vehicle first: ${b.acknowledged === "yes" ? "Yes" : "No"}`,

@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { quoteServiceOptions, sizes, type Size } from "@/data/services";
+import { addOns, quoteServiceOptions, sizes, type Size } from "@/data/services";
 
 /**
  * A booking as the form collects it. The same checks run in the browser
@@ -13,7 +13,10 @@ export type Booking = {
   vehicle: string;
   /** Vehicle size, which sets the price. */
   size: Size | "";
-  service: string;
+  /** One or more service slugs, or just "not-sure". */
+  services: string[];
+  /** Names of the add-ons wanted, as on the price list. */
+  addOns: string[];
   /** Chosen day, "YYYY-MM-DD". */
   date: string;
   /** Where the vehicle will be: address or ZIP, used to check the travel radius. */
@@ -27,7 +30,7 @@ export type Booking = {
 export type BookingField = keyof Booking;
 
 /** Where the browser keeps a half-filled booking, so a reload does not lose it. */
-export const BOOKING_STORAGE_KEY = "tdm.booking.v3";
+export const BOOKING_STORAGE_KEY = "tdm.booking.v4";
 
 export const emptyBooking: Booking = {
   name: "",
@@ -35,7 +38,8 @@ export const emptyBooking: Booking = {
   phone: "",
   vehicle: "",
   size: "",
-  service: "",
+  services: [],
+  addOns: [],
   date: "",
   location: "",
   details: "",
@@ -43,14 +47,15 @@ export const emptyBooking: Booking = {
   agreed: "",
 };
 
-/** Longest value kept for each field (Stripe stores at most 500 characters per detail). */
-const LIMITS: Record<BookingField, number> = {
+type TextField = Exclude<BookingField, "services" | "addOns">;
+
+/** Longest value kept for each text field (Stripe stores at most 500 characters per detail). */
+const LIMITS: Record<TextField, number> = {
   name: 120,
   email: 200,
   phone: 40,
   vehicle: 120,
   size: 10,
-  service: 40,
   date: 10,
   location: 300,
   details: 490,
@@ -58,14 +63,30 @@ const LIMITS: Record<BookingField, number> = {
   agreed: 3,
 };
 
-/** Turn whatever arrived over the network into a Booking of trimmed, length-limited strings. */
+const known = (values: unknown, allowed: string[]) =>
+  Array.isArray(values) ? allowed.filter((v) => values.includes(v)) : [];
+
+/**
+ * Turn whatever arrived over the network into a Booking: trimmed,
+ * length-limited text, and only services and add-ons that exist.
+ */
 export function readBooking(input: unknown): Booking {
   const src = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
-  const out = { ...emptyBooking };
-  for (const key of Object.keys(emptyBooking) as BookingField[]) {
+  const out: Booking = { ...emptyBooking, services: [], addOns: [] };
+  for (const key of Object.keys(LIMITS) as TextField[]) {
     const v = src[key];
     (out[key] as string) = typeof v === "string" ? v.trim().slice(0, LIMITS[key]) : "";
   }
+  const chosen = known(
+    src.services,
+    quoteServiceOptions.map((o) => o.value),
+  );
+  // "Not sure yet" only stands on its own.
+  out.services = chosen.length > 1 ? chosen.filter((v) => v !== "not-sure") : chosen;
+  out.addOns = known(
+    src.addOns,
+    addOns.map((a) => a.name),
+  );
   return out;
 }
 
@@ -78,7 +99,7 @@ export function validateBooking(f: Booking): Partial<Record<BookingField, string
   if (f.phone.trim() && f.phone.replace(/\D/g, "").length < 10)
     e.phone = "Enter a 10-digit phone number, or leave this blank.";
   if (!f.vehicle.trim()) e.vehicle = "Enter the make and model, for example “2021 Mazda CX-5”.";
-  if (!quoteServiceOptions.some((o) => o.value === f.service)) e.service = "Choose a service. “Not sure yet” is fine.";
+  if (!f.services.length) e.services = "Choose at least one service. “Not sure yet” is fine.";
   if (!sizes.some((s) => s.value === f.size)) e.size = "Choose the size of the vehicle. It sets the price.";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) e.date = "Choose an open day on the calendar.";
   if (!f.location.trim()) e.location = "Enter the address or ZIP code where the vehicle will be.";
@@ -120,5 +141,10 @@ export function longDate(isoDate: string): string {
   }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
-export const serviceLabel = (slug: string) => quoteServiceOptions.find((o) => o.value === slug)?.label ?? "";
+/** "Interior detailing + Paint correction" */
+export const servicesLabel = (chosen: string[]) =>
+  quoteServiceOptions
+    .filter((o) => chosen.includes(o.value))
+    .map((o) => o.label)
+    .join(" + ");
 export const sizeLabel = (size: string) => sizes.find((s) => s.value === size)?.label ?? "";
