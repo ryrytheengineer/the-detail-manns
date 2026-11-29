@@ -1,0 +1,118 @@
+/**
+ * Single source of truth for business facts.
+ *
+ * Everything here was taken from thedetailmanns.com on 22 Nov 2026 unless a
+ * field says otherwise. Fields marked `verified: false` are NOT shown on the
+ * site until someone confirms them and flips the flag.
+ */
+
+type Unverified<T> = {
+  value: T | null;
+  verified: boolean;
+  /** Where the candidate value came from / what is needed. */
+  note: string;
+};
+
+export const site = {
+  name: "The Detail Manns",
+  owner: "Josh Manns",
+  url: "https://thedetailmanns.com",
+  description:
+    "Interior and exterior detailing, paint correction and ceramic coating by Josh Manns, a Care Tech trained detailer.",
+
+  email: "thedetailmanns@gmail.com",
+
+  // TODO(before launch): confirm with Josh.
+  // As lettered on the van (photos supplied 28 Nov 2026).
+  phone: {
+    value: "(919) 830-0389",
+    verified: true,
+    note: "From the van wrap.",
+  } as Unverified<string>,
+  phoneHref: "tel:+19198300389",
+
+  /** The line on the van and the logo. */
+  tagline: "Have pride in your ride.",
+
+  // TODO(before launch): confirm with Josh.
+  serviceArea: {
+    value: "Raleigh, North Carolina",
+    verified: false,
+    note: "From a third-party directory listing, not the current site. Confirm the area and whether service is mobile, at a shop, or both.",
+  } as Unverified<string>,
+
+  // TODO(before launch): confirm with Josh.
+  hours: {
+    value: null,
+    verified: false,
+    note: "The current site only shows today's status. A directory lists Mon–Tue 9–4, Wed–Fri 9–2. Confirm.",
+  } as Unverified<string>,
+
+  social: {
+    instagram: "https://www.instagram.com/thedetailmanns",
+    tiktok: "https://www.tiktok.com/@thedetailmanns1",
+  },
+
+  /**
+   * Static snapshot, not a live feed. Update `count` and `asOf` together, or
+   * replace with a Google Places integration later.
+   */
+  rating: {
+    value: "5.0",
+    count: 119,
+    source: "Google",
+    url: "https://maps.google.com/maps?cid=15539817637607882755",
+    asOf: "November 2026",
+  },
+
+  /** Published rates were read from the current site's booking list. */
+  ratesAsOf: "November 2026",
+
+  /**
+   * Booking calendar. Which days can be requested, before the live calendar
+   * (CALENDAR_ICS_URL, see README "Booking calendar") removes the days Josh
+   * is already busy.
+   */
+  booking: {
+    /** IANA time zone the business works in. TODO(before launch): confirm. */
+    timeZone: "America/New_York",
+    /** Days jobs are taken: 0 = Sunday … 6 = Saturday. TODO(before launch): confirm with Josh. */
+    workdays: [1, 2, 3, 4, 5] as number[],
+    /** Earliest bookable day, counted from today (2 = the day after tomorrow). */
+    leadDays: 2,
+    /** How far ahead customers can pick a day. */
+    windowDays: 60,
+    /** Extra closed days, as "YYYY-MM-DD" (holidays, time off not on the calendar). */
+    closedDates: [] as string[],
+  },
+
+  /**
+   * Policies shown beside the booking form and on the services page.
+   * Amounts are left empty until Josh sets them; the copy reads correctly
+   * with or without a figure.
+   */
+  policies: {
+    cleanOut: {
+      /** e.g. "$25". TODO(before launch): set the fee, or leave null to say "a fee". */
+      fee: null as string | null,
+    },
+    travel: {
+      includedMiles: 20,
+      /** Where the radius is measured from, e.g. "Raleigh". TODO(before launch): confirm. */
+      from: null as string | null,
+      /** e.g. "$2 per mile". TODO(before launch): set, or leave null to say "a travel charge". */
+      fee: null as string | null,
+    },
+  },
+
+  nav: [
+    { href: "/services", label: "Services" },
+    { href: "/#work", label: "Our Work" },
+    { href: "/#about", label: "About" },
+    { href: "/contact", label: "Contact" },
+  ],
+
+  bookHref: "/contact#quote",
+};
+
+export type Site = typeof site;

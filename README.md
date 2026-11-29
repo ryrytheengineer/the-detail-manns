@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Detail Manns
 
-## Getting Started
+Rebuilt website for The Detail Manns (Josh Manns, automotive detailing).
+Next.js App Router, TypeScript, Tailwind CSS v4, Motion.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:4310. The port is set in the `dev` and `start` scripts in `package.json`, so it does not collide with other projects on 3000. For a one-off different port: `npm run dev -- -p 5000`. Pages: `/`, `/services`, `/contact`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Business facts, contact details, rating snapshot, nav | `src/config/site.ts` |
+| Services, published rates, quote-form options | `src/data/services.ts` |
+| Photo slots (file, alt text, crop position) | `src/data/photos.ts` |
+| Credentials, gallery order, reviews, before/after pairs | `src/data/content.ts` |
+| Quote form transport (demo today) | `src/lib/inquiry.ts` |
+| Colour, type and motion tokens | `src/app/globals.css` |
 
-## Learn More
+Fields in `site.ts` marked `verified: false` (phone, service area, hours) are
+hidden on the site until someone confirms the value and sets `verified: true`.
 
-To learn more about Next.js, take a look at the following resources:
+## Photography
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every photo is a real image from the current thedetailmanns.com. None is stock.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+By default they load from the current site's image CDN, so the old site must
+stay up. To make this project self-contained:
 
-## Deploy on Vercel
+```bash
+npm run images:pull                           # saves originals to public/images
+echo "NEXT_PUBLIC_LOCAL_IMAGES=1" >> .env.local
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To replace a photo, add the new file to `public/images` and change `file` and
+`alt` for that slot in `src/data/photos.ts`. If a file is missing, the slot
+shows a labelled grey panel naming the slot and file.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Before / after:** drop pairs into `public/images/before-after` named `<name>-before.jpg` and `<name>-after.jpg`. They appear in the homepage slider automatically (see `src/lib/beforeAfter.ts`).
+
+## Video
+
+The hero, the service stage and the work reel use Josh's own walkaround clips
+(`public/video`, listed in `src/data/clips.ts`). Originals are 4K HEVC phone
+clips; each was transcoded for the web with:
+
+```bash
+ffmpeg -i IMG_1234.MOV -an -vf "scale=720:-2,fps=30" -c:v libx264 -crf 26 \
+  -pix_fmt yuv420p -movflags +faststart public/video/img_1234.mp4
+ffmpeg -ss 1.5 -i IMG_1234.MOV -frames:v 1 -vf "scale=900:-2" public/video/img_1234.jpg
+```
+
+Clips play only while on screen and do not autoplay for visitors with
+reduced motion turned on.
+
+## Booking calendar
+
+The booking form shows a month calendar. A day can be requested when it is a
+working day (`site.booking.workdays`), inside the booking window, not in
+`site.booking.closedDates`, and has nothing on Josh's calendar.
+
+To connect the calendar, copy `.env.example` to `.env.local`, paste the
+calendar's private iCal address as `CALENDAR_ICS_URL` and restart the dev
+server. Where to find that address is noted in `.env.example`. The address
+never reaches the browser: `/api/availability` returns dates only.
+
+Rule: one vehicle per day. Any event on a day blocks it, including repeating
+events. Events marked "free" in the calendar are ignored. The feed is re-read
+at most every five minutes, and Google can take a few hours to update its own
+feed after an event is added.
+
+Limits to know: picking a day sends a request, it does not write to the
+calendar. Josh adds the job to his calendar when he confirms, and the day
+closes on the site after that.
+
+## Policies
+
+The clean-out fee and the travel charge beyond 20 miles are worded in
+`src/components/Policies.tsx` from the values in `site.policies`. Set the
+amounts and the place the radius is measured from there.
+
+## Quote form
+
+The form validates, keeps progress in the browser (localStorage) and, on
+submit, states plainly that nothing was sent, then offers a real `mailto:`
+hand-off. To go live, implement `submitInquiry` in `src/lib/inquiry.ts` and
+return `{ delivered: true }`. The sent state is already built. Photo uploads
+collect files in the browser only and need a backend to be delivered.
+
+## Before launch
+
+See the TODOs in `src/config/site.ts`, plus: full review text, a favicon from
+the original logo artwork, privacy policy and terms pages, and a decision on
+online booking.
