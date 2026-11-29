@@ -10,7 +10,7 @@ type Props = {
 };
 
 const styles = {
-  solid: "bg-amber text-ink hover:bg-amber-hi",
+  solid: "btn-rake",
   "solid-dark": "bg-ink text-paper hover:bg-graphite",
   outline: "border border-line text-paper hover:border-paper",
 };

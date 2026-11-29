@@ -3,10 +3,12 @@ import { site } from "@/config/site";
 import { Photo } from "./Photo";
 import { Action } from "./Action";
 import { SplitMark } from "./SplitMark";
+import { SpeedLine } from "./Livery";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-ink">
+    <footer className="relative overflow-hidden bg-ink">
+      <SpeedLine className="pt-1" />
       <div className="gutter grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-6">
           <p className="display display-xl max-w-[12ch] text-paper">

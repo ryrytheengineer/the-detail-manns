@@ -2,6 +2,7 @@ import { BeforeAfterSection } from "@/components/BeforeAfterSection";
 import { DetailStudies } from "@/components/DetailStudies";
 import { Figures } from "@/components/Figures";
 import { Hero } from "@/components/Hero";
+import { SpeedLine } from "@/components/Livery";
 import { Process } from "@/components/Process";
 import { QuoteSection } from "@/components/QuoteSection";
 import { Reviews } from "@/components/Reviews";
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <SpeedLine className="bg-ink pt-5" />
       <Figures />
 
       <section id="services" className="bg-ink py-24 md:py-32">

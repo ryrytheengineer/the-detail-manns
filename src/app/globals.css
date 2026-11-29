@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* v9: van livery (black, amber, white) */
+/* v10b: van livery with striping */
 
 /* ── Design tokens ─────────────────────────────────────────────
    The site wears the same livery as the van: black body, amber and
@@ -240,4 +240,48 @@ body {
    wet black paint, which is the van's body colour. */
 .mono-clip {
   filter: grayscale(1) contrast(1.15) brightness(0.82);
+}
+
+/* Raked buttons: the amber plate leans at the same angle as the van's
+   stripes. The plate is a pseudo-element so the focus ring stays square
+   and fully visible. */
+.btn-rake {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 1.9rem;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.btn-rake::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-amber);
+  transform: skewX(-20deg);
+  transition: background-color 0.3s;
+}
+.btn-rake:hover::before {
+  background: var(--color-amber-hi);
+}
+.btn-rake:disabled {
+  opacity: 0.6;
+}
+
+/* Stripes arrive from the side, once. */
+@keyframes livery-in {
+  from {
+    transform: translateX(110%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.livery-in {
+  animation: livery-in 1.1s var(--ease-out-expo) 0.9s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .livery-in {
+    animation: none;
+  }
 }

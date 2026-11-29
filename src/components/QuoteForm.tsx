@@ -171,7 +171,7 @@ export function QuoteForm() {
           {!sent && (
             <a
               href={inquiryMailto(inquiry, serviceLabel)}
-              className="inline-flex h-12 items-center bg-amber px-6 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-amber-hi"
+              className="btn-rake inline-flex h-12 items-center text-[0.9375rem]"
             >
               Send by email instead
             </a>
@@ -381,7 +381,7 @@ export function QuoteForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-12 items-center bg-amber px-7 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-amber-hi disabled:opacity-60"
+          className="btn-rake inline-flex h-12 items-center text-[0.9375rem]"
         >
           {pending ? "Checking…" : "Request this day"}
         </button>

@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/config/site";
 import { Clip } from "./Clip";
+import { Swoosh } from "./Livery";
 import { Wipe } from "./Wipe";
 import { Action, TextLink } from "./Action";
 
@@ -34,6 +35,11 @@ export function Hero() {
       {/* Legibility: nav at the top, type at the bottom. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-ink/70 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[62%] bg-gradient-to-t from-ink/90 via-ink/45 to-transparent" />
+
+      {/* The van's striping, coming in from the right edge. */}
+      <div className="pointer-events-none absolute right-0 top-[22%] -z-10 w-[58vw] overflow-hidden md:top-[24%] md:w-[40vw]">
+        <Swoosh className="livery-in block w-[112%] max-w-none" />
+      </div>
 
       <div className="gutter flex h-full flex-col justify-end pb-7 md:pb-9">
         <h1 className="display display-hero text-paper">

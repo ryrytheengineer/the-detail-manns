@@ -77,7 +77,7 @@ export function SiteHeader() {
 
         <Link
           href={site.bookHref}
-          className="hidden h-10 items-center justify-self-end bg-amber px-5 text-[0.875rem] font-semibold tracking-[-0.01em] text-ink transition-colors duration-300 hover:bg-amber-hi md:inline-flex"
+          className="btn-rake hidden h-10 items-center justify-self-end text-[0.875rem] tracking-[-0.01em] md:inline-flex"
         >
           Book a Detail
         </Link>
@@ -120,7 +120,7 @@ export function SiteHeader() {
             <Link
               href={site.bookHref}
               onClick={close}
-              className="inline-flex h-14 items-center justify-center bg-amber text-base font-semibold text-ink"
+              className="btn-rake mx-3 inline-flex h-14 items-center justify-center text-base"
             >
               Book a Detail
             </Link>
