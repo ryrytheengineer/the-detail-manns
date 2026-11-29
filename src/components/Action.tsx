@@ -12,12 +12,12 @@ type Props = {
 const styles = {
   solid: "btn-rake",
   "solid-dark": "bg-ink text-paper hover:bg-graphite",
-  outline: "border border-line text-paper hover:border-paper",
+  outline: "border border-current/30 hover:border-current",
 };
 
 /** Rectangular call to action. Square corners by design. */
 export function Action({ href, children, variant = "solid", className = "", external }: Props) {
-  const cls = `inline-flex h-12 items-center justify-center px-6 text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors duration-300 ${styles[variant]} ${className}`;
+  const cls = `inline-flex h-12 items-center justify-center px-6 text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors duration-300 whitespace-nowrap ${styles[variant]} ${className}`;
   if (external) {
     return (
       <a href={href} className={cls} target="_blank" rel="noopener noreferrer">

@@ -1,60 +1,49 @@
 import { site } from "@/config/site";
 import { Policies } from "./Policies";
 import { QuoteForm } from "./QuoteForm";
-import { TextLink } from "./Action";
-import { SectionHeader } from "./SectionHeader";
 
+/** Booking: the request form, with the phone, the email and the two policies beside it. */
 export function QuoteSection({ heading = "Tell Josh about the car." }: { heading?: string }) {
   return (
-    <section id="quote" className="bg-graphite py-24 md:py-32">
-      <div className="gutter">
-        <SectionHeader label="Book" meta="Free quote" tone="paint" />
-      </div>
-      <div className="gutter mt-10 grid gap-x-12 gap-y-12 md:mt-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+    <section id="quote" className="room bg-graphite">
+      <div className="gutter grid gap-x-8 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
         <div className="lg:col-span-5">
-          <h2 className="display display-lg max-w-[12ch] text-paper">{heading}</h2>
-          <p className="mt-8 max-w-[36ch] text-[1.0625rem] leading-[1.5] text-paper/70">
-            Quotes are free. Share the vehicle, what you want done and the day
-            you would like. Josh replies with a price and confirms the day.
+          <h2 className="display display-xl max-w-[11ch] text-paper">{heading}</h2>
+          <p className="lead mt-6 max-w-[36ch] text-silver">
+            Quotes are free. Share the car, the work and the day you would like. Josh replies with a price and
+            confirms the day.
           </p>
         </div>
+
         <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
           <QuoteForm />
         </div>
-        <div className="lg:col-span-5 lg:row-start-2">
-          <dl className="border-t border-paper/25 text-[0.9375rem]">
-            <div className="flex justify-between gap-6 border-b border-paper/25 py-4">
-              <dt className="text-paper/70">Email</dt>
-              <dd>
-                <TextLink href={`mailto:${site.email}`} className="text-paper">
-                  {site.email}
-                </TextLink>
-              </dd>
-            </div>
+
+        <div className="lg:col-span-4 lg:row-start-2 lg:self-end">
+          <p className="text-[0.9375rem] text-silver">Rather talk it through?</p>
+          <p className="mt-2 flex flex-col gap-1">
             {site.phone.verified && site.phone.value && (
-              <div className="flex justify-between gap-6 border-b border-paper/25 py-4">
-                <dt className="text-paper/70">Phone</dt>
-                <dd>
-                  <a href={site.phoneHref} className="tap text-paper underline decoration-current/35 underline-offset-[0.3em] hover:decoration-current">
-                    {site.phone.value}
-                  </a>
-                </dd>
-              </div>
+              <a
+                href={site.phoneHref}
+                className="tap wide self-start text-[1.375rem] text-paper underline decoration-paper/25 underline-offset-[0.25em] transition-[text-decoration-color] duration-300 hover:decoration-paper"
+              >
+                {site.phone.value}
+              </a>
             )}
-            {site.serviceArea.verified && site.serviceArea.value && (
-              <div className="flex justify-between gap-6 border-b border-paper/25 py-4">
-                <dt className="text-paper/70">Service area</dt>
-                <dd className="text-paper">{site.serviceArea.value}</dd>
-              </div>
-            )}
-            {site.hours.verified && site.hours.value && (
-              <div className="flex justify-between gap-6 border-b border-paper/25 py-4">
-                <dt className="text-paper/70">Hours</dt>
-                <dd className="text-paper">{site.hours.value}</dd>
-              </div>
-            )}
-          </dl>
-          <div className="mt-12">
+            <a
+              href={`mailto:${site.email}`}
+              className="tap self-start text-paper underline decoration-paper/25 underline-offset-[0.3em] transition-[text-decoration-color] duration-300 hover:decoration-paper"
+            >
+              {site.email}
+            </a>
+          </p>
+          {site.serviceArea.verified && site.serviceArea.value && (
+            <p className="mt-3 text-[0.9375rem] text-silver">{site.serviceArea.value}</p>
+          )}
+          {site.hours.verified && site.hours.value && (
+            <p className="mt-1 text-[0.9375rem] text-silver">{site.hours.value}</p>
+          )}
+          <div className="mt-10">
             <Policies />
           </div>
         </div>

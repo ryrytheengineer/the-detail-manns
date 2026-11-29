@@ -43,19 +43,37 @@ To replace a photo, add the new file to `public/images` and change `file` and
 `alt` for that slot in `src/data/photos.ts`. If a file is missing, the slot
 shows a labelled grey panel naming the slot and file.
 
-**Before / after:** drop pairs into `public/images/before-after` named `<name>-before.jpg` and `<name>-after.jpg`. They appear in the homepage slider automatically (see `src/lib/beforeAfter.ts`).
+**Before / after:** drop pairs into `public/images/before-after` named `<name>-before.jpg` and `<name>-after.jpg`. They appear on the homepage automatically, as two photographs side by side (see `src/lib/beforeAfter.ts`).
 
 ## Video
 
-The hero, the service stage and the work reel use Josh's own walkaround clips
-(`public/video`, listed in `src/data/clips.ts`). Originals are 4K HEVC phone
-clips; each was transcoded for the web with:
+**Walkarounds.** The work section and the services list use Josh's own
+walkaround clips (`public/video`, listed in `src/data/clips.ts`). Originals
+are 4K HEVC phone clips; each was transcoded for the web with:
 
 ```bash
 ffmpeg -i IMG_1234.MOV -an -vf "scale=720:-2,fps=30" -c:v libx264 -crf 26 \
   -pix_fmt yuv420p -movflags +faststart public/video/img_1234.mp4
 ffmpeg -ss 1.5 -i IMG_1234.MOV -frames:v 1 -vf "scale=900:-2" public/video/img_1234.jpg
 ```
+
+**Press and drag.** The four clips in `featured` (`src/data/clips.ts`) can be
+stepped through by hand on the homepage. Each needs a second copy in
+`public/video/scrub` with the same file name, encoded with a key frame every
+few frames so the browser can jump to any moment quickly:
+
+```bash
+ffmpeg -i public/video/img_1234.mp4 -an -vf "scale=576:-2" -c:v libx264 -crf 24 -g 4 \
+  -keyint_min 4 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart public/video/scrub/img_1234.mp4
+```
+
+**Opening reel.** The top of the homepage cuts between two pictures
+(`src/components/HeroReel.tsx`): the van on the road (`van-road.mp4`, with
+`van-road-sm.mp4` for phones and `van-road.jpg` as its still), then the
+photograph of Josh at work (photo slot `hero`). The van film is **not real
+footage**: it is an AI render made from the two real photos of the wrapped
+van. Replace the three `van-road` files if real footage of the van becomes
+available.
 
 Clips play only while on screen and do not autoplay for visitors with
 reduced motion turned on.

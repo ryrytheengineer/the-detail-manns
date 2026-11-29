@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
 import { site } from "@/config/site";
 
 export function SiteHeader() {
@@ -43,8 +42,8 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        scrolled || open ? "bg-ink" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${
+        scrolled || open ? "border-line bg-ink" : "border-transparent bg-transparent"
       }`}
     >
       <a
@@ -57,18 +56,18 @@ export function SiteHeader() {
         <Link
           href="/"
           onClick={close}
-          className="tap slab justify-self-start text-[1.1875rem] leading-none text-paper"
+          className="tap slab justify-self-start text-[1.125rem] leading-none text-paper"
         >
           {site.name}
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
           {site.nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className="text-[0.9375rem] tracking-[-0.01em] text-paper/80 transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper"
+              className="text-[0.875rem] text-paper/70 transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper"
             >
               {item.label}
             </Link>
@@ -77,52 +76,54 @@ export function SiteHeader() {
 
         <Link
           href={site.bookHref}
-          className="btn-rake hidden h-10 items-center justify-self-end text-[0.875rem] tracking-[-0.01em] md:inline-flex"
+          className="btn-rake hidden h-10 items-center justify-self-end text-[0.875rem] md:inline-flex"
         >
-          Book a Detail
+          Book a detail
         </Link>
 
         <button
           ref={toggle}
           type="button"
-          className="-mr-2 flex h-11 w-11 items-center justify-center justify-self-end text-paper md:hidden"
+          className="flex h-11 items-center justify-self-end text-[0.9375rem] text-paper md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
+          {open ? "Close" : "Menu"}
         </button>
       </div>
 
       {open && (
         <div
           id="mobile-menu"
-          className="gutter flex h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto bg-ink pb-8 pt-6 md:hidden"
+          className="gutter flex h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto bg-ink pb-8 pt-10 md:hidden"
         >
-          <nav aria-label="Mobile" className="flex flex-col">
+          <nav aria-label="Mobile" className="settle flex flex-col gap-1">
             {site.nav.map((item, i) => (
               <Link
                 key={item.href}
                 ref={i === 0 ? firstLink : undefined}
                 href={item.href}
                 onClick={close}
-                className="display border-b border-line py-4 text-[3rem] text-paper"
+                className="display py-2 text-[2.5rem] text-paper"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="flex flex-col gap-5">
-            <a href={`mailto:${site.email}`} className="meta text-silver">
-              {site.email}
-            </a>
-            <Link
-              href={site.bookHref}
-              onClick={close}
-              className="btn-rake mx-3 inline-flex h-14 items-center justify-center text-base"
-            >
-              Book a Detail
+          <div className="settle flex flex-col gap-6 [animation-delay:80ms]">
+            <p className="flex flex-col gap-2 text-[1.0625rem]">
+              {site.phone.verified && site.phone.value && (
+                <a href={site.phoneHref} className="text-paper">
+                  {site.phone.value}
+                </a>
+              )}
+              <a href={`mailto:${site.email}`} className="text-silver">
+                {site.email}
+              </a>
+            </p>
+            <Link href={site.bookHref} onClick={close} className="btn-rake mx-2 inline-flex h-14 items-center justify-center text-base">
+              Book a detail
             </Link>
           </div>
         </div>

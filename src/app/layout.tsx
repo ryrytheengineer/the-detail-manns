@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import { site } from "@/config/site";
 import { Providers } from "@/components/Providers";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -9,9 +7,10 @@ import { MobileBar } from "@/components/MobileBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-// Headline face: Archivo (SIL Open Font License), shipped with the project
-// so builds never depend on a font server. One variable file carries both
-// the weight axis and the width axis that gives the wide, automotive set.
+// The site face: Archivo (SIL Open Font License), shipped with the project
+// so builds never depend on a font server. One variable file carries the
+// weight axis and the width axis: headings are set slightly wide, text at
+// normal width.
 const archivo = localFont({
   src: "../fonts/Archivo-Variable.woff2",
   variable: "--font-archivo",
@@ -52,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${archivo.variable} ${slab.variable} antialiased`}>
+    <html lang="en" className={`${archivo.variable} ${slab.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <Providers>
           <SiteHeader />

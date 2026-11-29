@@ -40,25 +40,40 @@ export const clips = {
 } satisfies Record<string, Clip>;
 
 /**
- * The van on the road, shown full screen at the top of the homepage. NOT
- * filmed: an AI render (Higgsfield) made from the two real photos of the
- * wrapped van, then upscaled to 1080p (Topaz). The lettering on the side is
- * close but not letter-perfect: the phone number reads correctly, the web
- * address does not quite. Replace both files if a cleaner render or real
- * footage becomes available.
+ * The van on the road, shown at the top of the homepage. NOT filmed: an AI
+ * render (Higgsfield) made from the two real photos of the wrapped van. This
+ * cut uses only the first half of that render, where the van is far enough
+ * away that its lettering cannot be read (close up, the web address is not
+ * letter-perfect), slowed to a little over twice its length. Replace all
+ * three files (`van-road.mp4`, `van-road-sm.mp4`, `van-road.jpg`) if real
+ * footage of the van becomes available.
  */
-export const vanDrive = {
-  file: "van-drive",
-  alt: "The Detail Manns van, black with amber and white striping, driving a winding road through autumn trees",
+export const vanRoad = {
+  file: "van-road",
+  small: "van-road-sm",
+  alt: "The Detail Manns van, black with amber and white striping, on a wet road through autumn trees",
 };
 
 export type ClipKey = keyof typeof clips;
 
-/** Order of the homepage reel. */
+/**
+ * The four walkarounds a visitor can move through by hand on the homepage.
+ * Each also needs a copy in /public/video/scrub (see README, "Video"): the
+ * same clip encoded with a key frame every few frames so it can be stepped
+ * through smoothly. Titles describe only what is visible.
+ */
+export const featured: { clip: ClipKey; title: string }[] = [
+  { clip: "whiteCoupe", title: "White coupe" },
+  { clip: "blackPickup", title: "Black pickup" },
+  { clip: "redInterior", title: "Red leather cabin" },
+  { clip: "blueSedan", title: "Blue sedan" },
+];
+
+/** Every walkaround shown on the site, strongest first. */
 export const reel: ClipKey[] = [
   "whiteCoupe",
-  "redInterior",
   "blackPickup",
+  "redInterior",
   "blueSedan",
   "blackInterior",
   "blueCoupe",
@@ -69,3 +84,6 @@ export const reel: ClipKey[] = [
   "whiteCoupeRear",
   "greyPickup",
 ];
+
+/** The walkarounds that are not in `featured`, for the strip under the viewer. */
+export const moreWork: ClipKey[] = reel.filter((k) => !featured.some((f) => f.clip === k));

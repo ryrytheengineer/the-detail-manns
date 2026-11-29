@@ -1,33 +1,42 @@
 @import "tailwindcss";
 
-/* v11: phone pass */
+/* v21: redesign, second pass */
 
-/* ── Design tokens ─────────────────────────────────────────────
-   The site wears the same livery as the van: black body, amber and
-   white striping, a slab-serif name and condensed capitals.
-   1. Black, amber, white. Amber is the only accent: buttons, the
-      50/50 line, the chosen day, the slashes on every section label.
-   2. The 50/50 line: the vertical split a detailer tapes on a panel.
-      It is the wipe on media, the hover on tiles and the footer mark.
-   3. Type: the name in a slab serif, headlines in condensed capitals
-      (Archivo at narrow width), like the lettering on the van. */
+/* ── Design system ─────────────────────────────────────────────
+   Detailing is judged under a light, so the site is built the same way:
+   dark rooms where footage and photographs carry the page, and warm,
+   daylight rooms where there is something to read or choose.
+
+   1. Colour. Black and graphite, a warm off-white, a metal grey, and the
+      van's amber. Amber is spent on three things only: the booking
+      button, the thing you are dragging or have selected, and the
+      striping at the top and bottom of the page.
+   2. Type. One family, Archivo, at two widths: slightly wide at a medium
+      weight for headings, normal width for everything else. Sentence
+      case throughout. The name is set in the slab serif that is lettered
+      on the van.
+   3. Shape. Square corners. The one angle on the page is the rake of the
+      van's stripes: the booking button leans at it. */
+
 @theme inline {
-  --color-ink: #0b0d0f;
-  --color-graphite: #171a1e;
-  --color-paper: #f3f3ef;
-  --color-silver: #a8adb3;
-  --color-line: #30343a;
-  --color-line-soft: #d6d6d0;
+  --color-ink: #0a0b0c;
+  --color-graphite: #141618;
+  --color-paper: #f2efe9;
+  --color-metal: #c8c9c7;
+  --color-silver: #9a9da1;
+  --color-line: #26282b;
+  --color-line-soft: #d9d5cc;
   --color-amber: #f0a31f;
   --color-amber-hi: #ffb93f;
   --color-alert: #e08f7a;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
-  --font-display: var(--font-archivo), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-slab: var(--font-slab-serif), Rockwell, "Roboto Slab", Georgia, serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-weighted: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
 html {
@@ -40,7 +49,13 @@ body {
   background: var(--color-ink);
   color: var(--color-paper);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.5;
+  letter-spacing: 0;
+  word-spacing: 0.03em;
+  font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
 
@@ -54,47 +69,82 @@ body {
   outline-offset: 3px;
 }
 
-/* Page gutter shared by every section so edges line up down the page. */
+/* ── Grid ──────────────────────────────────────────────────────
+   One page margin for every section, so left edges line up from the
+   header to the footer. Capped so very wide screens gain margin, not
+   line length. */
+:root {
+  --gutter: max(clamp(1.25rem, 4.4vw, 4rem), calc((100vw - 104rem) / 2));
+}
 .gutter {
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: var(--gutter);
 }
 
-/* Display type: Archivo at narrow width, in capitals, like the van's
-   lettering. `.wide` is kept as the class name for small headings. */
+/* Vertical rhythm: every section uses one of two spacings. */
+.room {
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+.room-sm {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* ── Type ──────────────────────────────────────────────────────── */
 .wide,
 .display {
   font-family: var(--font-display);
-  font-stretch: 68%;
-  font-variation-settings: "wdth" 68;
-  text-transform: uppercase;
-}
-.wide {
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-stretch: 112%;
+  font-variation-settings: "wdth" 112;
+  font-weight: 500;
+  text-transform: none;
 }
 .display {
-  font-weight: 800;
-  letter-spacing: -0.005em;
-  line-height: 0.9;
+  letter-spacing: -0.032em;
+  line-height: 1.02;
+  word-spacing: 0;
   text-wrap: balance;
 }
-
-.display-hero {
-  font-size: clamp(3.25rem, 10.4vw, 11.5rem);
+.wide {
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  word-spacing: 0;
 }
+.display-hero {
+  font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  line-height: 0.99;
+}
+.display-mega,
 .display-xl {
-  font-size: clamp(2.75rem, 7.2vw, 7.75rem);
+  font-size: clamp(2.125rem, 4.3vw, 4.25rem);
 }
 .display-lg {
-  font-size: clamp(2.25rem, 5vw, 5.25rem);
-  line-height: 0.92;
+  font-size: clamp(1.75rem, 3vw, 2.875rem);
+  line-height: 1.06;
 }
 .display-md {
-  font-size: clamp(1.5rem, 2.5vw, 2.375rem);
-  line-height: 1;
+  font-size: clamp(1.3125rem, 1.7vw, 1.625rem);
+  letter-spacing: -0.022em;
+  line-height: 1.15;
 }
 
-/* The name, set like the van: a heavy slab serif, mixed case. */
+/* Larger reading text for the sentence that follows a heading. */
+.lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+}
+
+/* Small supporting text. Sentence case: nothing on the site shouts. */
+.label,
+.meta {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The name, set like the van: a heavy slab serif. */
 .slab {
   font-family: var(--font-slab);
   font-weight: 400;
@@ -102,44 +152,34 @@ body {
   text-transform: none;
 }
 
-.meta {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0;
-  line-height: 1.5;
-}
-
-/* One consistent grade across phone and camera photos. */
+/* ── Media ─────────────────────────────────────────────────────── */
+/* One grade across phone and camera pictures so they read as a set. */
 .photo-grade {
-  filter: saturate(0.82) contrast(1.05);
+  filter: saturate(0.86) contrast(1.05);
+}
+/* The header film: cooler and quieter than the raw render. */
+.film-grade {
+  filter: saturate(0.7) contrast(1.08) brightness(0.9);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+/* The photograph in the opening reel: a very slow push in while it is on
+   screen, reset only after the film has fully covered it again. */
+.hero-still {
+  transform: scale(1);
+  transition: transform 0s linear 1.7s;
+}
+.hero-still[data-on="true"] {
+  transform: scale(1.055);
+  transition: transform 9s linear;
 }
 
-/* ── v2 additions ───────────────────────────────────────────── */
-
-.display-mega {
-  font-size: clamp(3.5rem, 12vw, 14rem);
-  line-height: 0.88;
-}
-
-/* Fine film grain. Sits over photos so phone and camera shots read as one set. */
+/* Fine film grain over footage and photographs. */
 .grain::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.11;
+  opacity: 0.1;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
@@ -151,68 +191,34 @@ body {
   display: none;
 }
 
-/* Small uppercase label: the one piece of "chrome" in the system. */
-.label {
-  font-size: 0.6875rem;
+/* ── Controls ──────────────────────────────────────────────────── */
+/* The booking button: an amber plate leaning at the rake of the van's
+   stripes. The plate is a pseudo-element so the focus ring stays square. */
+.btn-rake {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 1.75rem;
+  color: var(--color-ink);
   font-weight: 500;
-  letter-spacing: 0.07em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
-
-/* Clips that sit slightly held back and come up to full on hover or focus. */
-.lit-clip {
-  filter: saturate(0.82) contrast(1.05) brightness(0.74);
-  transition: filter 0.8s var(--ease-out-expo);
-}
-.group:hover .lit-clip,
-.group:focus-visible .lit-clip {
-  filter: saturate(0.95) contrast(1.04) brightness(1);
-}
-@media (hover: none) {
-  .lit-clip {
-    filter: saturate(0.9) contrast(1.04) brightness(0.9);
-  }
-}
-
-/* ── The 50/50 line ───────────────────────────────────────────
-   .fifty sits over a clip and holds it back (flat, desaturated), the way
-   paint looks before it is corrected. On hover or focus it is wiped away
-   left to right behind a thin line, leaving the clip at full gloss. */
-.fifty {
+.btn-rake::before {
+  content: "";
   position: absolute;
   inset: 0;
-  -webkit-backdrop-filter: saturate(0.25) contrast(0.8) brightness(0.62);
-  backdrop-filter: saturate(0.25) contrast(0.8) brightness(0.62);
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.95s var(--ease-out-expo);
-}
-.fifty-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2px;
+  z-index: -1;
   background: var(--color-amber);
-  opacity: 0;
+  transform: skewX(-16deg);
   transition:
-    left 0.95s var(--ease-out-expo),
-    opacity 0.3s linear;
+    background-color 0.3s,
+    transform 0.5s var(--ease-weighted);
 }
-.group:hover .fifty,
-.group:focus-visible .fifty {
-  clip-path: inset(0 0 0 100%);
+.btn-rake:hover::before {
+  background: var(--color-amber-hi);
+  transform: skewX(-16deg) scaleX(1.035);
 }
-.group:hover .fifty-line,
-.group:focus-visible .fifty-line {
-  left: 100%;
-  opacity: 1;
-}
-@media (hover: none) {
-  .fifty,
-  .fifty-line {
-    display: none;
-  }
+.btn-rake:disabled {
+  opacity: 0.6;
 }
 
 /* Text links: a larger invisible hit area on touch screens. */
@@ -233,7 +239,7 @@ body {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
-  border: 1px solid rgb(243 243 239 / 0.6);
+  border: 1px solid rgb(242 239 233 / 0.6);
   background: transparent center / 90% no-repeat;
   transition:
     background-color 0.2s,
@@ -248,52 +254,86 @@ body {
   border-color: var(--color-alert);
 }
 
-/* The header clip was shot on blue paint. Shown without colour it reads as
-   wet black paint, which is the van's body colour. */
-.mono-clip {
-  filter: grayscale(1) contrast(1.15) brightness(0.82);
+/* The rail under the walkaround: a row of fine ticks, like the edge of a
+   strip of film. */
+.rail {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0,
+    currentColor 1px,
+    transparent 1px,
+    transparent 10px
+  );
 }
 
-/* Raked buttons: the amber plate leans at the same angle as the van's
-   stripes. The plate is a pseudo-element so the focus ring stays square
-   and fully visible. */
-.btn-rake {
-  position: relative;
-  isolation: isolate;
-  padding-inline: 1.9rem;
-  color: var(--color-ink);
-  font-weight: 600;
-}
-.btn-rake::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-amber);
-  transform: skewX(-20deg);
-  transition: background-color 0.3s;
-}
-.btn-rake:hover::before {
-  background: var(--color-amber-hi);
-}
-.btn-rake:disabled {
-  opacity: 0.6;
-}
-
-/* Stripes arrive from the side, once. */
-@keyframes livery-in {
+/* ── Motion ────────────────────────────────────────────────────
+   One choreographed moment, when the page opens: the headline rises line
+   by line out of a mask and the striping is drawn across the bottom of
+   the frame. Everything after that moves only when you move it. */
+@keyframes rise {
   from {
-    transform: translateX(110%);
+    transform: translateY(105%);
   }
   to {
-    transform: translateX(0);
+    transform: none;
   }
 }
-.livery-in {
-  animation: livery-in 1.1s var(--ease-out-expo) 0.9s both;
+.rise-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
+.rise {
+  display: block;
+  animation: rise 1.1s var(--ease-weighted) both;
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.draw {
+  animation: draw 1.5s var(--ease-weighted) 0.35s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade {
+  animation: fade 1.2s ease-out both;
+}
+
+/* A step or panel that has just been shown. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settle {
+  animation: settle 0.5s var(--ease-weighted) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .livery-in {
-    animation: none;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

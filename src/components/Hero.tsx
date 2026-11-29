@@ -1,86 +1,79 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import { Phone } from "lucide-react";
 import { site } from "@/config/site";
-import { vanDrive } from "@/data/clips";
-import { Clip } from "./Clip";
 import { Action } from "./Action";
+import { HeroReel } from "./HeroReel";
+import { Stripes } from "./Stripes";
 
-const AMBER = "#f0a31f";
-const WHITE = "#f3f3ef";
-
-/* The footage dissolves into the page along its bottom edge. */
+/* The film dissolves into the page along its bottom edge. */
 const DISSOLVE =
-  "[mask-image:linear-gradient(to_bottom,black_0%,black_56%,rgba(0,0,0,0.6)_76%,rgba(0,0,0,0.18)_92%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_56%,rgba(0,0,0,0.6)_76%,rgba(0,0,0,0.18)_92%,transparent_100%)]";
+  "[mask-image:linear-gradient(to_bottom,black_0%,black_58%,rgba(0,0,0,0.55)_78%,rgba(0,0,0,0.15)_93%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_58%,rgba(0,0,0,0.55)_78%,rgba(0,0,0,0.15)_93%,transparent_100%)]";
 
 /*
- * The opening frame: the van on the road, edge to edge, with nothing boxed
- * off. The footage fades into the page's black at the bottom, and the
- * headline sits in that fade like a film title. The van's striping runs
- * along the bottom edge.
+ * The opening frame. Two shots fill the screen in turn (the van on the road,
+ * then Josh at work; see HeroReel) and fade into the page; the title, one
+ * sentence, the booking button and the Google rating sit on a single line
+ * of the grid across the bottom.
  *
- * One video element serves phone and desktop. The only motion is the
- * footage itself and a single fade when the page opens.
+ * This is the one choreographed moment on the site: as the page opens the
+ * title rises line by line, the sentence and actions fade up after it, and
+ * the van's striping is drawn across the bottom edge. All of it is CSS
+ * (see "Motion" in globals.css) and is skipped for reduced motion.
  */
 export function Hero() {
-  const reduce = useReducedMotion();
-  const fade = {
-    initial: reduce ? false : ({ opacity: 0 } as const),
-    animate: { opacity: 1 },
-    transition: { duration: 1.1, delay: 0.2 },
-  };
-
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink md:block md:h-[100svh] md:min-h-[36rem]">
-      {/* The footage */}
-      <div className={`grain relative min-h-[19rem] flex-1 md:absolute md:inset-x-0 md:top-0 md:h-[94%] ${DISSOLVE}`}>
-        <Clip raw={vanDrive} eager fadeLoop className="object-[58%_60%] md:object-[50%_100%]" />
-        {/* a little shade at the top for the menu, and at the edges */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/70 to-transparent md:h-40" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_42%,transparent_52%,rgba(11,13,15,0.5)_100%)]" />
-        {/* desktop: soft shade rising from the corner the title sits in */}
-        <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_62%_58%_at_0%_100%,rgba(11,13,15,0.88)_0%,rgba(11,13,15,0.6)_42%,transparent_78%)] md:block" />
+    <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink md:min-h-[max(100svh,40rem)]">
+      <div className={`grain fade absolute inset-x-0 top-0 h-[64svh] md:h-[90%] ${DISSOLVE}`}>
+        <HeroReel />
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/70 to-transparent" />
       </div>
 
-      {/* Title and actions, sitting in the fade */}
-      <motion.div
-        {...fade}
-        className="gutter relative -mt-24 pb-20 md:absolute md:inset-x-0 md:bottom-[9.5%] md:mt-0 md:pb-0"
-      >
-        <h1 className="display text-[14vw] text-paper sm:text-[10vw] md:text-[clamp(2.75rem,5.7vw,6.25rem)]">
-          <span className="md:block">Care, down to</span> <span className="md:block">the last detail.</span>
+      <div className="gutter relative grid gap-y-6 pb-[calc(clamp(2.25rem,6.2vw,5.5rem)+1.5rem)] pt-[50svh] lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:pt-0">
+        <h1 className="display display-hero text-paper lg:col-span-7">
+          <span className="rise-mask">
+            <span className="rise [animation-delay:150ms]">Care, down to</span>
+          </span>
+          <span className="rise-mask">
+            <span className="rise [animation-delay:270ms]">the last detail.</span>
+          </span>
         </h1>
-        <div className="mt-6 flex flex-col gap-2.5 md:mt-7 md:block">
-          <Action href={site.bookHref} className="h-14 w-full text-base md:h-12 md:w-auto md:text-[0.9375rem]">
-            Book a Detail
-          </Action>
-          {site.phone.verified && site.phone.value && (
-            <a
-              href={site.phoneHref}
-              className="flex h-14 items-center justify-center gap-2.5 border border-paper/30 text-base font-medium text-paper md:hidden"
-            >
-              <Phone size={17} strokeWidth={1.75} aria-hidden />
-              Call {site.phone.value}
-            </a>
-          )}
-        </div>
-      </motion.div>
 
-      {/* Striping along the bottom edge: phone */}
-      <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full md:hidden">
-        <polygon points="100,0 52,33.6 52,37.4 100,3.8" fill={WHITE} />
-        <polygon points="100,16 34,62.2 34,75.2 100,29" fill={AMBER} />
-        <polygon points="31,64.3 24,69.2 24,82.2 31,77.3" fill={AMBER} />
-        <polygon points="21.5,70.95 18,73.4 18,86.4 21.5,83.95" fill={AMBER} />
-      </svg>
-      {/* Striping along the bottom edge: desktop */}
-      <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full md:block">
-        <polygon points="100,87 34,95.58 34,94.08 100,85.5" fill={AMBER} />
-        <polygon points="32.8,95.74 28,96.36 28,94.86 32.8,94.24" fill={AMBER} />
-        <polygon points="26.8,96.52 24.6,96.8 24.6,95.3 26.8,95.02" fill={AMBER} />
-        <polygon points="100,84.6 52,90.84 52,90.44 100,84.2" fill={WHITE} />
-      </svg>
+        <div className="fade [animation-delay:700ms] lg:col-span-4 lg:col-start-9 lg:pb-1.5">
+          <p className="lead max-w-[36ch] text-paper/80">
+            Interior and exterior detailing, paint correction and ceramic coating. {site.owner} does the work
+            himself, and he comes to you.
+          </p>
+          <div className="mt-6 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <Action href={site.bookHref} className="h-14 w-full text-base sm:h-[3.25rem] sm:w-auto sm:text-[0.9375rem]">
+              Book a detail
+            </Action>
+            {site.phone.verified && site.phone.value && (
+              <a
+                href={site.phoneHref}
+                className="flex h-14 items-center justify-center gap-2.5 border border-paper/25 text-base font-medium text-paper sm:hidden"
+              >
+                <Phone size={16} strokeWidth={1.75} aria-hidden />
+                Call {site.phone.value}
+              </a>
+            )}
+            <a
+              href={site.rating.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tap inline-flex items-baseline gap-2 self-center text-[0.9375rem] text-paper/75 transition-colors duration-300 hover:text-paper sm:self-auto"
+            >
+              <span aria-hidden className="text-amber">
+                ★
+              </span>
+              <span>
+                <span className="text-paper">{site.rating.value}</span> from {site.rating.count} {site.rating.source}{" "}
+                reviews
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <Stripes className="draw absolute inset-x-0 bottom-0" />
     </section>
   );
 }

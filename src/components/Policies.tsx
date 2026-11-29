@@ -1,6 +1,9 @@
 import { site } from "@/config/site";
 
-/** The two things to know before booking. Wording and amounts come from site.policies. */
+/**
+ * The two things to know before booking. Wording and amounts come from
+ * site.policies. Takes its colour from the room it is placed in.
+ */
 export function policyText() {
   const { cleanOut, travel } = site.policies;
   return {
@@ -13,25 +16,18 @@ export function policyText() {
   };
 }
 
-export function Policies({ tone = "paint" }: { tone?: "paint" | "dark" }) {
+export function Policies() {
   const text = policyText();
-  const rule = tone === "paint" ? "border-paper/25" : "border-line";
-  const body = tone === "paint" ? "text-paper/75" : "text-silver";
   return (
-    <div>
-      <p className={`label ${body}`}>Before we arrive</p>
-      <dl className={`mt-4 border-t ${rule}`}>
-        <div className={`border-b ${rule} py-5`}>
-          <dt className="wide text-[1.375rem] leading-none text-paper">Empty the car first</dt>
-          <dd className={`mt-2 max-w-[44ch] text-[0.9375rem] leading-[1.5] ${body}`}>{text.cleanOut}</dd>
-        </div>
-        <div className={`border-b ${rule} py-5`}>
-          <dt className="wide text-[1.375rem] leading-none text-paper">
-            Outside {site.policies.travel.includedMiles} miles
-          </dt>
-          <dd className={`mt-2 max-w-[44ch] text-[0.9375rem] leading-[1.5] ${body}`}>{text.travel}</dd>
-        </div>
-      </dl>
-    </div>
+    <dl className="flex flex-col gap-6 text-[0.9375rem]">
+      <div>
+        <dt className="font-medium">Empty the car before Josh arrives</dt>
+        <dd className="mt-1 max-w-[44ch] opacity-65">{text.cleanOut}</dd>
+      </div>
+      <div>
+        <dt className="font-medium">Outside {site.policies.travel.includedMiles} miles</dt>
+        <dd className="mt-1 max-w-[44ch] opacity-65">{text.travel}</dd>
+      </div>
+    </dl>
   );
 }

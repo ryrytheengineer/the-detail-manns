@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-ink pb-16 pt-40 md:pb-24 md:pt-56">
+      <section className="bg-ink pb-16 pt-36 md:pb-24 md:pt-48">
         <div className="gutter grid gap-10 md:grid-cols-12 md:items-end">
           <h1 className="display display-hero text-paper md:col-span-8">
             Book a detail.

@@ -107,7 +107,7 @@ export const site = {
 
   nav: [
     { href: "/services", label: "Services" },
-    { href: "/#work", label: "Our Work" },
+    { href: "/#work", label: "Work" },
     { href: "/#about", label: "About" },
     { href: "/contact", label: "Contact" },
   ],

@@ -1,49 +1,26 @@
-import { BeforeAfterSection } from "@/components/BeforeAfterSection";
-import { Figures } from "@/components/Figures";
-import { DetailStudies } from "@/components/DetailStudies";
+import { ComesToYou } from "@/components/ComesToYou";
+import { Craft } from "@/components/Craft";
 import { Hero } from "@/components/Hero";
-import { Process } from "@/components/Process";
+import { Proof } from "@/components/Proof";
 import { QuoteSection } from "@/components/QuoteSection";
 import { Reviews } from "@/components/Reviews";
-import { SectionHeader } from "@/components/SectionHeader";
-import { ServiceGrid } from "@/components/ServiceGrid";
-import { Standard } from "@/components/Standard";
-import { TextLink } from "@/components/Action";
-import { WorkReel } from "@/components/WorkReel";
-import { services } from "@/data/services";
+import { ServiceSelector } from "@/components/ServiceSelector";
+import { Walkaround } from "@/components/Walkaround";
 
+/*
+ * The homepage, in the order a visitor needs it:
+ * who this is, the work, what you can book, proof, the person,
+ * how it reaches you, what customers say, and the booking form.
+ */
 export default function Home() {
   return (
     <>
       <Hero />
-      <Figures />
-
-      <section id="services" className="bg-ink py-24 md:py-32">
-        <div className="gutter">
-          <SectionHeader label="Services" meta={`${services.length} disciplines`} />
-          <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-12 md:items-end">
-            <h2 className="display display-lg text-paper md:col-span-8">
-              Four kinds of work. All of it by hand.
-            </h2>
-            <p className="max-w-[38ch] text-[1.0625rem] leading-[1.5] text-silver md:col-span-4">
-              Book one service or combine them. Anything can be adjusted to the
-              car and what you need from it.{" "}
-              <TextLink href="/services" className="text-paper">
-                All services and rates
-              </TextLink>
-            </p>
-          </div>
-        </div>
-        <div className="mt-12 px-3 md:mt-16 md:px-4">
-          <ServiceGrid />
-        </div>
-      </section>
-
-      <DetailStudies />
-      <Standard />
-      <Process />
-      <BeforeAfterSection />
-      <WorkReel />
+      <Walkaround />
+      <ServiceSelector />
+      <Proof />
+      <Craft />
+      <ComesToYou />
       <Reviews />
       <QuoteSection />
     </>

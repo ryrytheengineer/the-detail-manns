@@ -54,7 +54,7 @@ export function MobileBar() {
           tabIndex={show ? 0 : -1}
           className="btn-rake mx-2 flex h-12 flex-1 items-center justify-center text-[0.9375rem]"
         >
-          Book a Detail
+          Book a detail
         </Link>
         {site.phone.verified && site.phone.value && (
           <a

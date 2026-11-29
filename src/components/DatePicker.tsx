@@ -59,7 +59,18 @@ export function DatePicker({
       .then((d: Availability) => {
         if (!live) return;
         setData(d);
-        const [y, m] = (value || d.from).split("-").map(Number);
+        // Open on the month of the chosen day, or of the first day that can
+        // be chosen, so nobody lands on a month with nothing available.
+        const taken = new Set(d.blocked);
+        const from = toUtc(d.from);
+        let open = from + leadDays * DAY;
+        for (let t = open; t <= from + windowDays * DAY; t += DAY) {
+          if (workdays.includes(new Date(t).getUTCDay()) && !taken.has(toIso(t))) {
+            open = t;
+            break;
+          }
+        }
+        const [y, m] = (value || toIso(open)).split("-").map(Number);
         setMonth({ y, m: m - 1 });
       })
       .catch(() => live && setFailed(true));

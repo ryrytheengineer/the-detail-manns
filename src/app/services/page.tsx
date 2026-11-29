@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 function RateTable({ caption, rates }: { caption: string; rates: Rate[] }) {
   return (
     <table className="w-full border-collapse text-left text-[0.9375rem]">
-      <caption className="label pb-3 text-left text-silver">{caption}</caption>
+      <caption className="pb-3 text-left text-[0.875rem] font-medium">{caption}</caption>
       <thead className="sr-only">
         <tr>
           <th scope="col">Service</th>
@@ -22,14 +22,14 @@ function RateTable({ caption, rates }: { caption: string; rates: Rate[] }) {
           <th scope="col">Price</th>
         </tr>
       </thead>
-      <tbody className="border-t border-line">
+      <tbody className="border-t border-ink/15">
         {rates.map((r) => (
-          <tr key={r.name} className="border-b border-line align-baseline">
-            <th scope="row" className="py-3.5 pr-4 font-normal text-paper">
+          <tr key={r.name} className="border-b border-ink/15 align-baseline">
+            <th scope="row" className="py-3.5 pr-4 font-normal">
               {r.name}
             </th>
-            <td className="meta hidden whitespace-nowrap py-3.5 pr-6 text-silver sm:table-cell">{r.duration}</td>
-            <td className="meta whitespace-nowrap py-3.5 text-right text-paper">{r.price}</td>
+            <td className="meta hidden whitespace-nowrap py-3.5 pr-6 text-ink/55 sm:table-cell">{r.duration}</td>
+            <td className="meta whitespace-nowrap py-3.5 text-right">{r.price}</td>
           </tr>
         ))}
       </tbody>
@@ -40,12 +40,12 @@ function RateTable({ caption, rates }: { caption: string; rates: Rate[] }) {
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-ink pb-16 pt-40 md:pb-24 md:pt-56">
+      <section className="bg-ink pb-16 pt-36 md:pb-24 md:pt-48">
         <div className="gutter grid gap-8 md:grid-cols-12 md:items-end">
           <h1 className="display display-hero text-paper md:col-span-8">
             The work, and what it costs.
           </h1>
-          <p className="max-w-[38ch] text-[1.0625rem] leading-[1.5] text-silver md:col-span-4">
+          <p className="lead max-w-[38ch] text-silver md:col-span-4">
             Rates are the ones published on the current booking page as of{" "}
             {site.ratesAsOf}. Size and condition can change a price, so a quote
             is always free.
@@ -57,20 +57,18 @@ export default function ServicesPage() {
         <section
           key={service.slug}
           id={service.slug}
-          className="border-t border-line bg-ink py-20 md:py-28"
+          className={`room-sm bg-paper text-ink ${i ? "border-t border-ink/15" : ""}`}
         >
           <div className="gutter grid gap-x-12 gap-y-12 md:grid-cols-12">
             <div className={`md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : ""}`}>
-              <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
+              <div className="grain relative aspect-[4/5] overflow-hidden bg-ink/10">
                 <Photo slot={service.photo} sizes="(min-width: 768px) 42vw, 100vw" />
               </div>
-              <p className="meta mt-3 text-silver">Customer vehicle, photographed after a detail.</p>
             </div>
 
             <div className={`md:col-span-6 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
-              <p className="label tabular-nums text-silver">Service {String(i + 1).padStart(2, "0")}</p>
-              <h2 className="display display-xl mt-3 text-paper">{service.name}</h2>
-              <p className="mt-7 max-w-[46ch] text-[1.1875rem] leading-[1.5] tracking-[-0.01em] text-silver">
+              <h2 className="display display-xl">{service.name}</h2>
+              <p className="lead mt-6 max-w-[46ch] text-ink/70">
                 {service.body}
               </p>
 
@@ -78,7 +76,7 @@ export default function ServicesPage() {
                 {service.rates.length > 0 ? (
                   <RateTable caption="Rates" rates={service.rates} />
                 ) : (
-                  <p className="border-y border-line py-5 text-[0.9375rem] text-paper">
+                  <p className="border-y border-ink/15 py-5 text-[0.9375rem]">
                     Quoted per vehicle. Ask for a quote and Josh will price
                     it for your car.
                   </p>
@@ -86,7 +84,7 @@ export default function ServicesPage() {
                 {service.addOns && <RateTable caption="Add-ons" rates={service.addOns} />}
               </div>
 
-              <Action href={`/contact?service=${service.slug}#quote`} className="mt-10">
+              <Action href={`/contact?service=${service.slug}#quote`} variant="solid-dark" className="mt-10">
                 Request a quote
               </Action>
             </div>
@@ -94,14 +92,14 @@ export default function ServicesPage() {
         </section>
       ))}
 
-      <section className="border-t border-line bg-graphite py-20 md:py-28">
+      <section className="room-sm border-t border-ink/15 bg-paper text-ink">
         <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <h2 className="display display-lg text-paper">Inside and out, together.</h2>
-            <p className="mt-6 max-w-[40ch] text-[1.0625rem] leading-[1.5] text-silver">
+            <h2 className="display display-lg">Inside and out, together.</h2>
+            <p className="mt-6 max-w-[40ch] text-ink/70">
               The full basic detail combines interior and exterior in one
               visit. Need something that is not listed?{" "}
-              <TextLink href="/contact#quote" className="text-paper">
+              <TextLink href="/contact#quote" className="text-ink">
                 Ask for a custom quote
               </TextLink>
               .
@@ -109,18 +107,18 @@ export default function ServicesPage() {
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <RateTable caption="Full detail" rates={fullDetailRates} />
-            <Action href="/contact?service=full-detail#quote" className="mt-10">
+            <Action href="/contact?service=full-detail#quote" variant="solid-dark" className="mt-10">
               Request a quote
             </Action>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-ink py-20 md:py-28">
+      <section className="room-sm border-t border-ink/15 bg-paper text-ink">
         <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
-          <h2 className="display display-lg text-paper md:col-span-5">Two things to know.</h2>
+          <h2 className="display display-lg md:col-span-5">Two things to know.</h2>
           <div className="md:col-span-6 md:col-start-7">
-            <Policies tone="dark" />
+            <Policies />
           </div>
         </div>
       </section>

@@ -24,7 +24,7 @@ export function Clip({
   fadeLoop?: boolean;
   id?: ClipKey;
   /** For a clip that is not in the `clips` list: its file name and alt text. */
-  raw?: { file: string; alt: string };
+  raw?: { file: string; alt: string; small?: string };
   /** Load immediately (hero). Everything else waits until it is near the viewport. */
   eager?: boolean;
   /** Skip the shared grade (the caller applies its own). */
@@ -100,6 +100,9 @@ export function Clip({
         aria-label={clip.alt}
         className={`${ungraded ? "" : "photo-grade"} absolute inset-0 h-full w-full object-cover ${fadeLoop ? "transition-opacity duration-[900ms]" : ""} ${className}`}
       >
+        {"small" in clip && clip.small && (
+          <source media="(max-width: 767px)" src={`/video/${clip.small}.mp4`} type="video/mp4" />
+        )}
         <source src={`/video/${clip.file}.mp4`} type="video/mp4" />
       </video>
       {timecode && (
