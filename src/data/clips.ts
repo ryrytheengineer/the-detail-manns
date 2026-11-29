@@ -18,7 +18,7 @@ export type Clip = { file: string; caption: string; alt: string; paint: { name: 
 
 export const clips = {
   /**
-   * Homepage header. NOT a customer car: a surface study generated in
+   * Formerly the homepage header (not used at present). NOT a customer car: a surface study generated in
    * Higgsfield, colour-matched to Josh's own hood photo. Never caption it as
    * a job. Currently the 480p draft; replace both files with the 1080p render.
    */
@@ -40,7 +40,7 @@ export const clips = {
 } satisfies Record<string, Clip>;
 
 /**
- * The van on the road. NOT filmed: an AI render (Higgsfield) made from the
+ * The van on the road, shown full screen at the top of the homepage. NOT filmed: an AI render (Higgsfield) made from the
  * two real photos of the wrapped van. It is the 480p draft, upscaled to
  * 720p. The lettering on the side is close but not letter-perfect, so the
  * clip is always shown at a size where it is not meant to be read. Replace

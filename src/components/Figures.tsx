@@ -13,7 +13,7 @@ export function Figures() {
     { value: String(published), label: "Published services and add-ons" },
   ];
   return (
-    <section aria-label="At a glance" className="border-b border-line bg-ink">
+    <section aria-label="At a glance" className="border-b border-line bg-ink pt-2">
       <dl className="gutter grid grid-cols-2 lg:grid-cols-4">
         {figures.map((f, i) => (
           <div

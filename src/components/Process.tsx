@@ -1,5 +1,4 @@
-import { vanDrive } from "@/data/clips";
-import { Clip } from "./Clip";
+import { RawPhoto } from "./Photo";
 import { SectionHeader } from "./SectionHeader";
 
 const steps = [
@@ -26,13 +25,18 @@ export function Process() {
       </div>
 
       <div className="relative mt-8 h-[72svh] min-h-[26rem] md:mt-10 md:h-[92svh]">
-        {/* The footage, cut on the rake and faded into the page on the left. */}
+        {/* The photo, cut on the rake and faded into the page on the left. */}
         <div className="grain absolute inset-0 overflow-hidden" style={{ clipPath: cut }}>
-          {/* Pushed right so the van clears the headline. */}
-          <div className="absolute inset-y-0 left-[6%] -right-[6%] md:left-[16%] md:-right-[16%]">
-            <Clip raw={vanDrive} fadeLoop />
+          {/* The real van, parked on a customer's street. Pushed right so it clears the headline. */}
+          <div className="absolute inset-y-0 left-0 right-0 md:left-[24%]">
+            <RawPhoto
+              src="/images/van-front.jpg"
+              alt="The Detail Manns van parked outside a row of homes: black with amber and white striping, the name and phone number on the side"
+              sizes="100vw"
+              position="50% 52%"
+            />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent md:from-18% md:via-ink/25 md:via-40% md:to-60%" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent md:from-24% md:via-ink/25 md:via-42% md:to-58%" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent" />
         </div>
 
