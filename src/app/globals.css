@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
-/* v21: redesign, second pass */
+/* v22: dark throughout */
 
 /* ── Design system ─────────────────────────────────────────────
-   Detailing is judged under a light, so the site is built the same way:
-   dark rooms where footage and photographs carry the page, and warm,
-   daylight rooms where there is something to read or choose.
+   The site is dark from top to bottom, like the van: footage and
+   photographs carry the page, and the sections with something to read or
+   choose sit on graphite, one step up from the black, so the page has a
+   rhythm without changing colour.
 
-   1. Colour. Black and graphite, a warm off-white, a metal grey, and the
-      van's amber. Amber is spent on three things only: the booking
-      button, the thing you are dragging or have selected, and the
-      striping at the top and bottom of the page.
+   1. Colour. Black and graphite, a warm off-white for type, a grey for
+      supporting text, and the van's amber. Amber is spent on three things
+      only: the booking button, the thing you are dragging or have
+      selected, and the striping at the top and bottom of the page.
    2. Type. One family, Archivo, at two widths: slightly wide at a medium
       weight for headings, normal width for everything else. Sentence
       case throughout. The name is set in the slab serif that is lettered
@@ -82,10 +83,10 @@ body {
 
 /* Vertical rhythm: every section uses one of two spacings. */
 .room {
-  padding-block: clamp(5rem, 11vw, 10rem);
+  padding-block: clamp(4rem, 9vw, 8rem);
 }
 .room-sm {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 5rem);
 }
 
 /* ── Type ──────────────────────────────────────────────────────── */

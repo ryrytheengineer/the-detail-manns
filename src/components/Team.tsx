@@ -11,18 +11,18 @@ import { Photo, RawPhoto } from "./Photo";
 export function Team() {
   const [josh, ryan] = site.team;
   return (
-    <section id="about" className="room bg-metal text-ink">
+    <section id="about" className="room bg-graphite text-paper">
       <div className="gutter">
         <div className="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-8">
           <h2 className="display display-xl max-w-[13ch] lg:col-span-7">Every car deserves to look its best.</h2>
-          <p className="lead max-w-[36ch] text-ink/75 lg:col-span-4 lg:col-start-9">
+          <p className="lead max-w-[36ch] text-silver lg:col-span-4 lg:col-start-9">
             So the work is done by hand, with the right product for each surface, and it is finished when it is
             right.
           </p>
         </div>
 
         <figure className="mt-[clamp(2.5rem,5vw,4.5rem)]">
-          <div className="grain relative aspect-[4/3] overflow-hidden bg-ink/10 sm:aspect-[2/1]">
+          <div className="grain relative aspect-[4/3] overflow-hidden bg-ink sm:aspect-[2/1]">
             <RawPhoto
               src="/images/team/team-duo-wide.jpg"
               alt="Ryan and Josh Manns standing together on a driveway between a blue Lamborghini and a black Ferrari"
@@ -30,14 +30,14 @@ export function Team() {
               position="46% 50%"
             />
           </div>
-          <figcaption className="mt-3 flex flex-wrap justify-between gap-x-10 gap-y-1 border-t border-ink/20 pt-3 text-[0.9375rem]">
+          <figcaption className="mt-3 flex flex-wrap justify-between gap-x-10 gap-y-1 border-t border-line pt-3 text-[0.9375rem]">
             <span>
               <span className="font-medium">{ryan.name}</span>
-              <span className="text-ink/65">, {ryan.role.toLowerCase()} (left)</span>
+              <span className="text-silver">, {ryan.role.toLowerCase()} (left)</span>
             </span>
             <span>
               <span className="font-medium">{josh.name}</span>
-              <span className="text-ink/65">, {josh.role.toLowerCase()} (right)</span>
+              <span className="text-silver">, {josh.role.toLowerCase()} (right)</span>
             </span>
           </figcaption>
         </figure>
@@ -55,24 +55,24 @@ export function Team() {
             </p>
           </div>
 
-          <details className="group max-w-[46ch] self-start border-t border-ink/20 pt-5 lg:col-span-5 lg:col-start-8">
+          <details className="group max-w-[46ch] self-start border-t border-line pt-5 lg:col-span-5 lg:col-start-8">
             <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <span className="font-medium">Josh is trained by Care Tech Training</span> in detailing, Shield
               ceramic coatings, and sanding and leveling.{" "}
-              <span className="underline decoration-ink/40 underline-offset-[0.3em] group-open:hidden">
+              <span className="underline decoration-paper/40 underline-offset-[0.3em] group-open:hidden">
                 View the certificates
               </span>
-              <span className="hidden underline decoration-ink/40 underline-offset-[0.3em] group-open:inline">
+              <span className="hidden underline decoration-paper/40 underline-offset-[0.3em] group-open:inline">
                 Hide the certificates
               </span>
             </summary>
             <ul className="settle mt-5 grid grid-cols-3 gap-2">
               {credentials.map((c) => (
                 <li key={c.title}>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ink/10">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-ink">
                     <Photo slot={c.photo} sizes="(min-width: 1024px) 14vw, 30vw" ungraded />
                   </div>
-                  <p className="label mt-2 text-ink/70">{c.title}</p>
+                  <p className="label mt-2 text-silver">{c.title}</p>
                 </li>
               ))}
             </ul>

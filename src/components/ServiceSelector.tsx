@@ -19,19 +19,19 @@ export function ServiceSelector() {
   const current = services[open];
 
   return (
-    <section id="services" className="room bg-paper text-ink">
+    <section id="services" className="room bg-graphite text-paper">
       <div className="gutter grid gap-y-10 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-6">
           <h2 className="display display-xl max-w-[12ch]">Four kinds of work, all by hand.</h2>
-          <p className="lead mt-6 max-w-[40ch] text-ink/65">
+          <p className="lead mt-6 max-w-[40ch] text-silver">
             Book one, or combine them. Every car arrives in a different state, so the work is adjusted to yours.
           </p>
 
-          <ul className="mt-12 border-t border-ink/15 lg:mt-16">
+          <ul className="mt-12 border-t border-line lg:mt-16">
             {services.map((s, i) => {
               const on = i === open;
               return (
-                <li key={s.slug} className="border-b border-ink/15">
+                <li key={s.slug} className="border-b border-line">
                   <h3>
                     <button
                       type="button"
@@ -43,12 +43,12 @@ export function ServiceSelector() {
                     >
                       <span
                         className={`display display-lg transition-colors duration-300 ${
-                          on ? "text-ink" : "text-ink/40 group-hover:text-ink/75"
+                          on ? "text-paper" : "text-paper/40 group-hover:text-paper/75"
                         }`}
                       >
                         {s.name}
                       </span>
-                      <span className={`label shrink-0 transition-colors duration-300 ${on ? "text-ink" : "text-ink/50"}`}>
+                      <span className={`label shrink-0 transition-colors duration-300 ${on ? "text-paper" : "text-silver"}`}>
                         {price(s)}
                       </span>
                     </button>
@@ -64,13 +64,13 @@ export function ServiceSelector() {
                   >
                     <div className="overflow-hidden">
                       <div className="pb-8">
-                        <div className="grain relative mb-6 aspect-[5/4] overflow-hidden bg-ink/10 lg:hidden">
+                        <div className="grain relative mb-6 aspect-[5/4] overflow-hidden bg-ink lg:hidden">
                           {on && <Clip id={s.clip} className="object-[50%_62%]" />}
                         </div>
                         <p className="lead max-w-[44ch]">{s.summary}</p>
-                        <p className="mt-3 max-w-[52ch] text-ink/65">{s.body}</p>
+                        <p className="mt-3 max-w-[52ch] text-silver">{s.body}</p>
                         <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
-                          <Action href={`/contact?service=${s.slug}#quote`} variant="solid-dark">
+                          <Action href={`/contact?service=${s.slug}#quote`} variant="solid-light">
                             Book this service
                           </Action>
                           <TextLink href={`/services#${s.slug}`}>Prices by vehicle size</TextLink>
@@ -82,9 +82,9 @@ export function ServiceSelector() {
               );
             })}
           </ul>
-          <p className="mt-6 max-w-[46ch] text-[0.9375rem] text-ink/65">
+          <p className="mt-6 max-w-[46ch] text-[0.9375rem] text-silver">
             To keep a detailed car that way, there are weekly, monthly and quarterly{" "}
-            <TextLink href={`/services#${maintenance.slug}`} className="text-ink">
+            <TextLink href={`/services#${maintenance.slug}`} className="text-paper">
               maintenance plans
             </TextLink>{" "}
             from {usd(Math.min(...maintenance.plans.map((p) => p.sedan)))} a visit.
@@ -92,7 +92,7 @@ export function ServiceSelector() {
         </div>
 
         <figure className="hidden lg:col-span-5 lg:col-start-8 lg:block">
-          <div className="grain sticky top-28 aspect-[4/5] overflow-hidden bg-ink/10">
+          <div className="grain sticky top-28 aspect-[4/5] overflow-hidden bg-ink">
             <div key={current.slug} className="settle absolute inset-0">
               <Clip id={current.clip} />
             </div>

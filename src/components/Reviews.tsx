@@ -6,15 +6,15 @@ import { TextLink } from "./Action";
 export function Reviews() {
   const { rating } = site;
   return (
-    <section className="room bg-paper text-ink">
+    <section className="room bg-ink text-paper">
       <div className="gutter grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-4">
           <h2 className="display display-xl">
             {rating.value} on {rating.source}, from {rating.count} reviews.
           </h2>
-          <p className="mt-6 text-ink/65">
+          <p className="mt-6 text-silver">
             As of {rating.asOf}.{" "}
-            <TextLink href={rating.url} external className="text-ink">
+            <TextLink href={rating.url} external className="text-paper">
               Read them on {rating.source}
             </TextLink>
           </p>
@@ -26,12 +26,12 @@ export function Reviews() {
                 “{r.excerpt}
                 {r.truncated ? "…" : ""}”
               </blockquote>
-              <p className="label mt-4 text-ink/60">
+              <p className="label mt-4 text-silver">
                 {r.author}, {r.date}
               </p>
             </li>
           ))}
-          <li className="label max-w-[52ch] text-ink/60">
+          <li className="label max-w-[52ch] text-silver">
             These are the two most recent reviews shown on the current site, cut where it cuts them. The full text
             is on {rating.source}.
           </li>

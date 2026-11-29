@@ -4,14 +4,14 @@ import type { ReactNode } from "react";
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "solid" | "outline" | "solid-dark";
+  variant?: "solid" | "outline" | "solid-light";
   className?: string;
   external?: boolean;
 };
 
 const styles = {
   solid: "btn-rake",
-  "solid-dark": "bg-ink text-paper hover:bg-graphite",
+  "solid-light": "bg-paper text-ink hover:bg-white",
   outline: "border border-current/30 hover:border-current",
 };
 

@@ -17,7 +17,7 @@ function PriceTable({ caption, rates }: { caption: string; rates: Rate[] }) {
     <table className="w-full border-collapse text-left text-[0.9375rem]">
       <caption className="sr-only">{caption}</caption>
       <thead>
-        <tr className="border-b border-ink/15 text-[0.8125rem] text-ink/55">
+        <tr className="border-b border-line text-[0.8125rem] text-silver">
           <th scope="col" className="py-2.5 pr-4 font-normal">
             <span className="sr-only">Package</span>
           </th>
@@ -30,10 +30,10 @@ function PriceTable({ caption, rates }: { caption: string; rates: Rate[] }) {
       </thead>
       <tbody>
         {rates.map((r) => (
-          <tr key={r.name} className="border-b border-ink/15 align-baseline">
+          <tr key={r.name} className="border-b border-line align-baseline">
             <th scope="row" className="py-3.5 pr-4 font-normal">
               {r.name}
-              {r.note && <span className="mt-0.5 block text-[0.8125rem] text-ink/55">{r.note}</span>}
+              {r.note && <span className="mt-0.5 block text-[0.8125rem] text-silver">{r.note}</span>}
             </th>
             {sizes.map((s) => (
               <td key={s.value} className="meta whitespace-nowrap py-3.5 text-right">
@@ -51,7 +51,7 @@ function Included({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
       <h3 className="text-[0.875rem] font-medium">{title}</h3>
-      <ul className="mt-3 grid gap-x-8 gap-y-1.5 text-[0.9375rem] text-ink/70 sm:grid-cols-2">
+      <ul className="mt-3 grid gap-x-8 gap-y-1.5 text-[0.9375rem] text-silver sm:grid-cols-2">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -77,25 +77,25 @@ export default function ServicesPage() {
         <section
           key={service.slug}
           id={service.slug}
-          className={`room-sm bg-paper text-ink ${i ? "border-t border-ink/15" : ""}`}
+          className={`room-sm bg-graphite text-paper ${i ? "border-t border-line" : ""}`}
         >
           <div className="gutter grid gap-x-12 gap-y-12 md:grid-cols-12">
             <div className={`md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : ""}`}>
-              <div className="grain relative aspect-[4/5] overflow-hidden bg-ink/10">
+              <div className="grain relative aspect-[4/5] overflow-hidden bg-ink">
                 <Photo slot={service.photo} sizes="(min-width: 768px) 42vw, 100vw" />
               </div>
             </div>
 
             <div className={`md:col-span-6 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
               <h2 className="display display-xl">{service.name}</h2>
-              <p className="lead mt-6 max-w-[46ch] text-ink/70">{service.body}</p>
+              <p className="lead mt-6 max-w-[46ch] text-silver">{service.body}</p>
 
               <div className="mt-10 flex flex-col gap-10">
                 <PriceTable caption={`${service.name} prices`} rates={service.rates} />
                 {service.includes && <Included {...service.includes} />}
               </div>
 
-              <Action href={`/contact?service=${service.slug}#quote`} variant="solid-dark" className="mt-10">
+              <Action href={`/contact?service=${service.slug}#quote`} variant="solid-light" className="mt-10">
                 Book this service
               </Action>
             </div>
@@ -103,13 +103,13 @@ export default function ServicesPage() {
         </section>
       ))}
 
-      <section id={fullDetail.slug} className="room-sm border-t border-ink/15 bg-paper text-ink">
+      <section id={fullDetail.slug} className="room-sm border-t border-line bg-graphite text-paper">
         <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <h2 className="display display-lg">Inside and out, together.</h2>
-            <p className="mt-6 max-w-[40ch] text-ink/70">
+            <p className="mt-6 max-w-[40ch] text-silver">
               The full detail combines interior and exterior in one visit. Need something that is not listed?{" "}
-              <TextLink href={`mailto:${site.email}`} className="text-ink">
+              <TextLink href={`mailto:${site.email}`} className="text-paper">
                 Ask Josh
               </TextLink>
               .
@@ -118,18 +118,18 @@ export default function ServicesPage() {
           <div className="flex flex-col gap-10 md:col-span-6 md:col-start-7">
             <PriceTable caption="Full detail prices" rates={fullDetail.rates} />
             <Included {...fullDetail.includes} />
-            <Action href={`/contact?service=${fullDetail.slug}#quote`} variant="solid-dark" className="self-start">
+            <Action href={`/contact?service=${fullDetail.slug}#quote`} variant="solid-light" className="self-start">
               Book a full detail
             </Action>
           </div>
         </div>
       </section>
 
-      <section id={maintenance.slug} className="room-sm border-t border-ink/15 bg-paper text-ink">
+      <section id={maintenance.slug} className="room-sm border-t border-line bg-graphite text-paper">
         <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <h2 className="display display-lg">Maintenance plans.</h2>
-            <p className="mt-6 max-w-[40ch] text-ink/70">
+            <p className="mt-6 max-w-[40ch] text-silver">
               Regular visits that keep a detailed car that way, priced per visit. Maintenance is a lighter service
               than a full detail, and every plan starts with one.
             </p>
@@ -139,24 +139,24 @@ export default function ServicesPage() {
             <Included {...maintenance.includes} />
             <div>
               <h3 className="text-[0.875rem] font-medium">How the plans work</h3>
-              <ul className="mt-3 flex max-w-[52ch] flex-col gap-1.5 text-[0.9375rem] text-ink/70">
+              <ul className="mt-3 flex max-w-[52ch] flex-col gap-1.5 text-[0.9375rem] text-silver">
                 {maintenance.requirements.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
               </ul>
             </div>
-            <Action href={`/contact?service=${fullDetail.slug}#quote`} variant="solid-dark" className="self-start">
+            <Action href={`/contact?service=${fullDetail.slug}#quote`} variant="solid-light" className="self-start">
               Book the first full detail
             </Action>
           </div>
         </div>
       </section>
 
-      <section id="add-ons" className="room-sm border-t border-ink/15 bg-paper text-ink">
+      <section id="add-ons" className="room-sm border-t border-line bg-graphite text-paper">
         <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <h2 className="display display-lg">Add-ons.</h2>
-            <p className="mt-6 max-w-[40ch] text-ink/70">
+            <p className="mt-6 max-w-[40ch] text-silver">
               Extras that can be added to any detail. {addOnsNote} Mention the ones you want when you book.
             </p>
           </div>
@@ -168,12 +168,12 @@ export default function ServicesPage() {
                 <th scope="col">Price</th>
               </tr>
             </thead>
-            <tbody className="border-t border-ink/15">
+            <tbody className="border-t border-line">
               {addOns.map((a) => (
-                <tr key={a.name} className="border-b border-ink/15 align-baseline">
+                <tr key={a.name} className="border-b border-line align-baseline">
                   <th scope="row" className="py-3.5 pr-4 font-normal">
                     {a.name}
-                    {a.note && <span className="text-ink/55"> ({a.note.toLowerCase()})</span>}
+                    {a.note && <span className="text-silver"> ({a.note.toLowerCase()})</span>}
                   </th>
                   <td className="meta whitespace-nowrap py-3.5 text-right">{a.price}</td>
                 </tr>
@@ -183,7 +183,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="room-sm border-t border-ink/15 bg-paper text-ink">
+      <section className="room-sm border-t border-line bg-graphite text-paper">
         <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
           <h2 className="display display-lg md:col-span-5">Before you book.</h2>
           <div className="md:col-span-6 md:col-start-7">
