@@ -4,7 +4,7 @@ import { Photo, RawPhoto } from "./Photo";
 
 /**
  * The team: Josh and Ryan. Their standard in one sentence, one photograph
- * of the two of them, and a short account of how they work. Josh's
+ * of the two of them, and Josh's own account of the business. Josh's
  * training sits in one line, with the certificates a click away for anyone
  * who wants to see them. Names and roles come from site.team.
  */
@@ -44,13 +44,14 @@ export function Team() {
 
         <div className="mt-[clamp(2.5rem,6vw,5rem)] grid gap-y-10 lg:grid-cols-12 lg:gap-x-8">
           <div className="flex max-w-[46ch] flex-col gap-5 lg:col-span-6">
+            {/* Josh's own words (supplied 29 November 2026). */}
             <p>
-              The Detail Manns is {josh.name} and {ryan.name}. They do the work themselves, by hand, with products
-              and equipment chosen because they are the right ones for the surface in front of them.
+              Founded by {josh.name}, a professionally trained and certified automotive detailer. The Detail Manns
+              is dedicated to cleaning, restoring, and protecting vehicles with precision and care.
             </p>
             <p>
-              No two cars arrive in the same condition, so no two details are identical. Tell us what the car needs
-              and what it has been through. The work is shaped around that.
+              Josh and his team use professional-grade products, specialized equipment, and proven techniques to
+              deliver exceptional results tailored to each vehicle’s unique needs.
             </p>
           </div>
 

@@ -3,9 +3,16 @@ import { RawPhoto } from "./Photo";
 
 const steps = [
   { title: "Book", body: `Choose the service and an open day on the calendar, and hold it with a $${site.deposit.amount} deposit.` },
-  { title: "Confirm", body: "Josh confirms the details and the price for your vehicle. The deposit comes off it." },
-  { title: "Detail", body: "We come to you. Empty the car first, then the work is done by hand." },
-  { title: "Walkaround", body: "The finished car is filmed. Those clips are the footage on this page." },
+  // The next three are Josh's own words (supplied 29 November 2026).
+  { title: "Quote", body: "Receive a personalized quote and confirm your preferred appointment date with our team." },
+  {
+    title: "Detail",
+    body: "Our team comes directly to you. Simply remove your personal belongings, and we’ll professionally detail your vehicle using specialized products and techniques tailored to each surface.",
+  },
+  {
+    title: "Walkaround",
+    body: "We conduct a final inspection and capture the finished results, showcasing the quality and craftsmanship behind our work.",
+  },
 ];
 
 /** The mobile service: a real photograph of the van, then the four steps of a booking in order. */
@@ -27,7 +34,7 @@ export function ComesToYou() {
         <div className="md:col-span-4 md:col-start-9">
           <h2 className="display display-xl text-paper">We come to you.</h2>
           <p className="lead mt-6 max-w-[34ch] text-silver">
-            We arrive in the van with what the job needs. You do not have to take the car anywhere.
+            We bring everything we need to you. Enjoy professional detailing from the comfort of your home or workplace.
           </p>
           <p className="mt-4 max-w-[38ch] text-[0.9375rem] text-silver">
             Travel is included within {includedMiles} miles{from ? ` of ${from}` : ""}. Beyond that,{" "}
