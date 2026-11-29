@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 import { vanDrive } from "@/data/clips";
 import { Clip } from "./Clip";
 import { Wipe } from "./Wipe";
-import { Action, TextLink } from "./Action";
+import { Action } from "./Action";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const lines = ["Care,", "down to", "the last", "detail."];
@@ -66,25 +66,14 @@ export function Hero() {
           ))}
         </h1>
 
+        {/* One line and one button. The picture does the rest. */}
         <motion.div
-          className="mt-6 md:max-w-[30%]"
+          className="mt-8"
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease, delay: 1.15 }}
+          transition={{ duration: 1, ease, delay: 1.1 }}
         >
-          <p className="max-w-[34ch] text-[1.0625rem] leading-[1.5] text-paper/85">
-            Mobile detailing, paint correction and ceramic coating, done by
-            hand by {site.owner}. We come to you.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Action href={site.bookHref}>Book a Detail</Action>
-            <TextLink href="/#work" className="text-[0.9375rem] text-paper">
-              See the work
-            </TextLink>
-          </div>
-          <p className="label mt-6 text-paper/75">
-            <span className="text-amber">{site.rating.value}</span> on {site.rating.source}, {site.rating.count} reviews
-          </p>
+          <Action href={site.bookHref}>Book a Detail</Action>
         </motion.div>
       </div>
     </section>

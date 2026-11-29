@@ -40,11 +40,12 @@ export const clips = {
 } satisfies Record<string, Clip>;
 
 /**
- * The van on the road, shown full screen at the top of the homepage. NOT filmed: an AI render (Higgsfield) made from the
- * two real photos of the wrapped van. It is the 480p draft, upscaled to
- * 720p. The lettering on the side is close but not letter-perfect, so the
- * clip is always shown at a size where it is not meant to be read. Replace
- * both files if a full-resolution render or real footage becomes available.
+ * The van on the road, shown full screen at the top of the homepage. NOT
+ * filmed: an AI render (Higgsfield) made from the two real photos of the
+ * wrapped van, then upscaled to 1080p (Topaz). The lettering on the side is
+ * close but not letter-perfect: the phone number reads correctly, the web
+ * address does not quite. Replace both files if a cleaner render or real
+ * footage becomes available.
  */
 export const vanDrive = {
   file: "van-drive",
