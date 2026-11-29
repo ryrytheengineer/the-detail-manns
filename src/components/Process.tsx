@@ -1,6 +1,6 @@
-import { RawPhoto } from "./Photo";
+import { vanDrive } from "@/data/clips";
+import { Clip } from "./Clip";
 import { SectionHeader } from "./SectionHeader";
-import { Wipe } from "./Wipe";
 
 const steps = [
   { title: "Request", body: "Send the vehicle, the service and the day you want. The calendar shows which days are open. Quotes are free." },
@@ -9,26 +9,56 @@ const steps = [
   { title: "Walkaround", body: "The finished car is filmed. Those clips are the footage on this page." },
 ];
 
+/*
+ * The band is cut on a rake, not a rectangle: its top and bottom edges
+ * climb left to right at the angle of the van's stripes, and the stripes
+ * themselves are drawn along those edges. RISE is how far the edges climb,
+ * as a percentage of the band's height.
+ */
+const RISE = 14;
+const cut = `polygon(0 ${RISE}%, 100% 0, 100% ${100 - RISE}%, 0 100%)`;
+
 export function Process() {
   return (
-    <section className="bg-ink py-24 md:py-32">
+    <section className="bg-ink pt-24 md:pt-32">
       <div className="gutter">
         <SectionHeader label="Process" meta={`${steps.length} steps`} />
-        <div className="mt-10 grid gap-x-12 gap-y-10 md:mt-14 md:grid-cols-12 md:items-end">
-          <h2 className="display display-xl text-paper md:col-span-5">We come to you.</h2>
-          <figure className="md:col-span-7">
-            <Wipe className="grain aspect-[16/10] bg-graphite">
-              <RawPhoto
-                src="/images/van-front.jpg"
-                alt="The Detail Manns van: black with amber and white striping, the name and phone number on the side"
-                sizes="(min-width: 768px) 58vw, 100vw"
-                position="50% 50%"
-              />
-            </Wipe>
-            <figcaption className="label mt-3 text-silver">The van. Everything needed for the job arrives in it.</figcaption>
-          </figure>
+      </div>
+
+      <div className="relative mt-8 h-[72svh] min-h-[26rem] md:mt-10 md:h-[92svh]">
+        {/* The footage, cut on the rake and faded into the page on the left. */}
+        <div className="grain absolute inset-0 overflow-hidden" style={{ clipPath: cut }}>
+          {/* Pushed right so the van clears the headline. */}
+          <div className="absolute inset-y-0 left-[6%] -right-[6%] md:left-[16%] md:-right-[16%]">
+            <Clip raw={vanDrive} fadeLoop />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent md:from-18% md:via-ink/25 md:via-40% md:to-60%" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent" />
         </div>
-        <ol className="mt-12 grid gap-x-8 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+
+        {/* The van's striping, running along both cut edges. */}
+        <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
+          {/* top edge: amber band with two broken segments, white pinstripe under it */}
+          <polygon points={`0,${RISE} 62,${RISE * 0.38} 62,${RISE * 0.38 + 1.5} 0,${RISE + 1.5}`} fill="#f0a31f" />
+          <polygon points={`63.2,${RISE * 0.368} 68,${RISE * 0.32} 68,${RISE * 0.32 + 1.5} 63.2,${RISE * 0.368 + 1.5}`} fill="#f0a31f" />
+          <polygon points={`69.2,${RISE * 0.308} 71.4,${RISE * 0.286} 71.4,${RISE * 0.286 + 1.5} 69.2,${RISE * 0.308 + 1.5}`} fill="#f0a31f" />
+          <polygon points={`0,${RISE + 2.4} 44,${RISE * 0.56 + 2.4} 44,${RISE * 0.56 + 2.8} 0,${RISE + 2.8}`} fill="#f3f3ef" />
+          {/* bottom edge: gold band from the right, white pinstripe above it */}
+          <polygon points={`100,${100 - RISE} 46,${100 - RISE * 0.46} 46,${100 - RISE * 0.46 - 1.1} 100,${100 - RISE - 1.1}`} fill="#8f7413" />
+          <polygon points={`100,${100 - RISE - 1.9} 60,${100 - RISE * 0.6 - 1.9} 60,${100 - RISE * 0.6 - 2.3} 100,${100 - RISE - 2.3}`} fill="#f3f3ef" />
+        </svg>
+
+        <div className="gutter relative flex h-full flex-col justify-center">
+          <h2 className="display display-xl max-w-[5ch] text-paper">We come to you.</h2>
+          <p className="mt-6 max-w-[26ch] text-[1.0625rem] leading-[1.5] text-paper/85">
+            Everything the job needs arrives in the van. You do not have to
+            bring the car anywhere.
+          </p>
+        </div>
+      </div>
+
+      <div className="gutter pb-24 md:pb-32">
+        <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.title} className="border-t border-line py-6">
               <p className="meta tabular-nums text-silver">{String(i + 1).padStart(2, "0")}</p>

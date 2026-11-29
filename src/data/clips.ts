@@ -39,6 +39,18 @@ export const clips = {
   blueInterior: { file: "img_5424", caption: "Interior, grey cloth", alt: "Driver's side cabin after an interior detail", paint: { name: "Grey", hex: "#7d8086" } },
 } satisfies Record<string, Clip>;
 
+/**
+ * The van on the road. NOT filmed: an AI render (Higgsfield) made from the
+ * two real photos of the wrapped van. It is the 480p draft, upscaled to
+ * 720p. The lettering on the side is close but not letter-perfect, so the
+ * clip is always shown at a size where it is not meant to be read. Replace
+ * both files if a full-resolution render or real footage becomes available.
+ */
+export const vanDrive = {
+  file: "van-drive",
+  alt: "The Detail Manns van, black with amber and white striping, driving a winding road through autumn trees",
+};
+
 export type ClipKey = keyof typeof clips;
 
 /** Order of the homepage reel. */

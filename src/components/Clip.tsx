@@ -10,6 +10,7 @@ import { clips, type ClipKey } from "@/data/clips";
  */
 export function Clip({
   id,
+  raw,
   eager,
   ungraded,
   timecode,
@@ -18,7 +19,9 @@ export function Clip({
 }: {
   /** For clips whose last frame does not match the first: fade out, restart, fade in. */
   fadeLoop?: boolean;
-  id: ClipKey;
+  id?: ClipKey;
+  /** For a clip that is not in the `clips` list: its file name and alt text. */
+  raw?: { file: string; alt: string };
   /** Load immediately (hero). Everything else waits until it is near the viewport. */
   eager?: boolean;
   /** Skip the shared grade (the caller applies its own). */
@@ -27,7 +30,7 @@ export function Clip({
   timecode?: boolean;
   className?: string;
 }) {
-  const clip = clips[id];
+  const clip = raw ?? clips[id!];
   const ref = useRef<HTMLVideoElement>(null);
   const readout = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
