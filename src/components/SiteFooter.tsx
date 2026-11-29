@@ -58,7 +58,9 @@ export function SiteFooter() {
       <div className="gutter flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-line pb-24 pt-6 md:pb-7">
         <p className="slab text-[1.0625rem] text-paper">{site.name}</p>
         <p className="label text-silver">
-          Owned and operated by {site.owner}. <span className="text-silver/70">Preview build.</span>
+          Owned and operated by {site.owner}.
+          {/* Shown until the site replaces the old one: set SITE_LIVE=1 (see .env.example). */}
+          {process.env.SITE_LIVE === "1" ? null : <span className="text-silver/70"> Preview build.</span>}
         </p>
       </div>
     </footer>
