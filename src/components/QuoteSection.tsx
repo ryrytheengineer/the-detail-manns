@@ -2,16 +2,16 @@ import { site } from "@/config/site";
 import { Policies } from "./Policies";
 import { QuoteForm } from "./QuoteForm";
 
-/** Booking: the request form, with the phone, the email and the two policies beside it. */
-export function QuoteSection({ heading = "Tell Josh about the car." }: { heading?: string }) {
+/** Booking: the form, with the phone, the email and the booking terms beside it. */
+export function QuoteSection({ heading = "Book your day." }: { heading?: string }) {
   return (
     <section id="quote" className="room bg-graphite">
       <div className="gutter grid gap-x-8 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
         <div className="lg:col-span-5">
           <h2 className="display display-xl max-w-[11ch] text-paper">{heading}</h2>
           <p className="lead mt-6 max-w-[36ch] text-silver">
-            Quotes are free. Share the car, the work and the day you would like. Josh replies with a price and
-            confirms the day.
+            Choose the work and an open day, then hold it with a ${site.deposit.amount} deposit that comes off the
+            price. Josh confirms the details with you.
           </p>
         </div>
 

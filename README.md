@@ -98,22 +98,68 @@ Limits to know: picking a day sends a request, it does not write to the
 calendar. Josh adds the job to his calendar when he confirms, and the day
 closes on the site after that.
 
+## Prices
+
+Every price is in `src/data/services.ts`, copied from the price list Josh
+supplied on 29 November 2026: the four services and the full detail by
+vehicle size (sedan, SUV, truck), and the add-ons. The services page, the
+homepage list and the booking form all read from that one file, so a price
+is changed in one place.
+
+## Deposit
+
+Booking a day takes a deposit (`site.deposit` in `src/config/site.ts`:
+amount, whether it comes off the price, and the notice needed to move a
+day). The site shows every price but only ever charges the deposit.
+
+**How it works.** The last step of the booking form sends the booking to
+`/api/checkout`, which checks it again, makes sure the day is still open and
+asks Stripe for a payment page. The customer pays on Stripe's page (Stripe
+Checkout), so no card details touch this site. Stripe then sends them to
+`/booking/confirmed`, which asks Stripe whether the deposit was paid and
+only then says the day is held. The code is `src/lib/stripe.ts`.
+
+**To switch it on.** Create a Stripe account for the business, then put its
+secret key in `.env.local` as `STRIPE_SECRET_KEY` (and in the live site's
+environment settings). Use the test key first: with a test key, Stripe's
+test card `4242 4242 4242 4242` pays without moving money. Without a key
+the form says card payments are not connected and offers email instead.
+
+**What Josh sees.** Each deposit appears in Stripe under Payments with the
+booking attached: day, service, vehicle size, listed price, vehicle,
+location, name, phone and notes. Turn on "Successful payments" under
+Stripe's email notifications to be emailed for each one. The customer's
+email is on the payment, and Stripe sends them a receipt.
+
+**Held days.** There is no database: Stripe is the record. A day shows as
+taken on the calendar when a deposit for it is paid, or while someone is on
+the payment page for it (about half an hour). To free a day, refund the
+deposit in Stripe. To move a booking, change `date` (as `YYYY-MM-DD`) in the
+payment's metadata in Stripe. Connect the work calendar as well (below), or
+the site can take a deposit for a day Josh is already busy.
+
+**Not built.** Photos can no longer be attached in the form (the
+confirmation page asks for them by email), and nothing emails Josh from the
+site itself: the notification comes from Stripe.
+
 ## Policies
 
 The clean-out fee and the travel charge beyond 20 miles are worded in
 `src/components/Policies.tsx` from the values in `site.policies`. Set the
 amounts and the place the radius is measured from there.
 
-## Quote form
+## Booking form
 
-The form validates, keeps progress in the browser (localStorage) and, on
-submit, states plainly that nothing was sent, then offers a real `mailto:`
-hand-off. To go live, implement `submitInquiry` in `src/lib/inquiry.ts` and
-return `{ delivered: true }`. The sent state is already built. Photo uploads
-collect files in the browser only and need a backend to be delivered.
+Three short steps: the car (service, vehicle size, which shows the listed
+price), the day and place, then contact details and the deposit. It checks
+each step, keeps progress in the browser (localStorage) and ends on Stripe's
+payment page (see "Deposit"). If the payment page cannot be opened it says
+plainly that no payment was taken and offers a real `mailto:` hand-off.
 
 ## Before launch
 
-See the TODOs in `src/config/site.ts`, plus: full review text, a favicon from
-the original logo artwork, privacy policy and terms pages, and a decision on
-online booking.
+See the TODOs in `src/config/site.ts`, plus: connect Stripe with the live
+key and try a real booking, confirm the notice period for moving a day
+(`site.deposit.rescheduleNoticeHours`), connect the work calendar, full
+review text, a favicon from the original logo artwork, and privacy policy
+and terms pages.

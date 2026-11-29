@@ -2,8 +2,8 @@ import { site } from "@/config/site";
 import { RawPhoto } from "./Photo";
 
 const steps = [
-  { title: "Request", body: "Send the vehicle, the service and the day you want. The calendar shows which days are open." },
-  { title: "Quote", body: "Josh replies with a price and confirms the day. Quotes are free." },
+  { title: "Book", body: `Choose the service and an open day on the calendar, and hold it with a $${site.deposit.amount} deposit.` },
+  { title: "Confirm", body: "Josh confirms the details and the price for your vehicle. The deposit comes off it." },
   { title: "Detail", body: "Josh comes to you. Empty the car first, then the work is done by hand." },
   { title: "Walkaround", body: "The finished car is filmed. Those clips are the footage on this page." },
 ];
@@ -31,7 +31,7 @@ export function ComesToYou() {
           </p>
           <p className="mt-4 max-w-[38ch] text-[0.9375rem] text-silver">
             Travel is included within {includedMiles} miles{from ? ` of ${from}` : ""}. Beyond that,{" "}
-            {fee ? `a travel charge of ${fee}` : "a travel charge"} is added to your quote.
+            {fee ? `a travel charge of ${fee}` : "a travel charge"} is added to your price.
           </p>
         </div>
       </div>

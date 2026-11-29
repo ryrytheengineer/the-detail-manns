@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { clips } from "@/data/clips";
-import { services } from "@/data/services";
+import { fromPrice, services } from "@/data/services";
 import { Action, TextLink } from "./Action";
 import { Clip } from "./Clip";
 
-const price = (s: (typeof services)[number]) => (s.rates.length ? `From ${s.rates[0].price}` : "Quoted per vehicle");
+const price = fromPrice;
 
 /**
  * The four services as one list. Choosing a service opens it in place
@@ -71,9 +71,9 @@ export function ServiceSelector() {
                         <p className="mt-3 max-w-[52ch] text-ink/65">{s.body}</p>
                         <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
                           <Action href={`/contact?service=${s.slug}#quote`} variant="solid-dark">
-                            Request this service
+                            Book this service
                           </Action>
-                          <TextLink href={`/services#${s.slug}`}>Rates and add-ons</TextLink>
+                          <TextLink href={`/services#${s.slug}`}>Prices by vehicle size</TextLink>
                         </div>
                       </div>
                     </div>

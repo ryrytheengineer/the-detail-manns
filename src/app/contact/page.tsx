@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Book a detail",
-  description: `Request a free quote from ${site.name}. Share your vehicle and the service you want.`,
+  description: `Book a detail with ${site.name}: choose the service, pick an open day and hold it with a $${site.deposit.amount} deposit.`,
 };
 
 export default function ContactPage() {
@@ -29,7 +29,7 @@ export default function ContactPage() {
           </figure>
         </div>
       </section>
-      <QuoteSection heading="Start with a free quote." />
+      <QuoteSection />
     </>
   );
 }

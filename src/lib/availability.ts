@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { heldDates } from "./deposits";
 
 /**
  * Availability from a calendar feed.
@@ -11,6 +12,9 @@ import { site } from "@/config/site";
  * Rule: one job per day. Any event on a day (all-day or timed, single or
  * repeating) marks that day as taken. Events marked "free" in the calendar
  * and cancelled events are ignored.
+ *
+ * Days held by a paid booking deposit are taken too (see deposits.ts), so
+ * a day cannot be paid for twice even before Josh adds it to his calendar.
  */
 
 export type Availability = {
@@ -179,18 +183,19 @@ export async function getAvailability(): Promise<Availability> {
   const from = todayIn(timeZone);
   const to = fromUtc(utc(from) + windowDays * DAY);
   const closed = closedDates.filter((d) => d >= from && d <= to);
+  const held = await heldDates(from, to);
+  const merge = (...lists: string[][]) => [...new Set(lists.flat())].sort();
 
   const url = process.env.CALENDAR_ICS_URL;
-  if (!url) return { source: "none", blocked: closed, from, to };
+  if (!url) return { source: "none", blocked: merge(closed, held), from, to };
 
   try {
     // webcal:// is just https:// under another name.
     const res = await fetch(url.replace(/^webcal:/i, "https:"), { next: { revalidate: 300 } });
     if (!res.ok) throw new Error(`Calendar feed answered ${res.status}`);
-    const blocked = new Set([...busyDates(await res.text(), from, to, timeZone), ...closed]);
-    return { source: "calendar", blocked: [...blocked].sort(), from, to };
+    return { source: "calendar", blocked: merge(busyDates(await res.text(), from, to, timeZone), closed, held), from, to };
   } catch (err) {
     console.error("[availability] could not read the calendar feed:", err);
-    return { source: "error", blocked: closed, from, to };
+    return { source: "error", blocked: merge(closed, held), from, to };
   }
 }

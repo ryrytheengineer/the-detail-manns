@@ -65,8 +65,26 @@ export const site = {
     asOf: "November 2026",
   },
 
-  /** Published rates were read from the current site's booking list. */
+  /** Prices come from the price list Josh supplied on 29 November 2026. */
   ratesAsOf: "November 2026",
+
+  /**
+   * Booking deposit, paid through Stripe when a customer picks a day
+   * (see README, "Deposit"). The site shows every price but only ever
+   * charges this amount.
+   */
+  deposit: {
+    /** Whole dollars. */
+    amount: 50,
+    currency: "usd",
+    /** The deposit comes off the final price of the detail. */
+    countsTowardTotal: true,
+    /**
+     * Notice, in hours, a customer must give to move their day and keep the
+     * deposit. TODO(before launch): Josh said "24/48"; confirm which.
+     */
+    rescheduleNoticeHours: 48,
+  },
 
   /**
    * Booking calendar. Which days can be requested, before the live calendar

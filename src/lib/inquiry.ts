@@ -1,69 +1,27 @@
 import { site } from "@/config/site";
+import { listedPriceText } from "@/data/services";
+import { longDate, serviceLabel, sizeLabel, type Booking } from "./booking";
 
 /**
- * Quote inquiry transport.
- *
- * The form calls `submitInquiry` and renders whatever it returns. Today it is
- * a local demo that sends nothing. To go live, replace the body with a call
- * to a route handler, email API or booking service and return
- * `{ delivered: true }`. The form's success state is already wired to that.
+ * The fallback when the deposit cannot be taken online (Stripe is not
+ * connected, or could not be reached): open the visitor's own mail app with
+ * the booking written out, addressed to Josh. Nothing is sent by the site.
  */
-
-export type Inquiry = {
-  name: string;
-  email: string;
-  phone: string;
-  vehicle: string;
-  service: string;
-  /** Requested day, "YYYY-MM-DD". A request, not a confirmed booking. */
-  date: string;
-  /** Where the vehicle will be: address or ZIP, used to check the travel radius. */
-  location: string;
-  details: string;
-  /** "yes" once the customer has ticked the clean-out acknowledgement. */
-  acknowledged: string;
-  /** File names only in the demo. Upload handling comes with the backend. */
-  photoNames: string[];
-};
-
-export type InquiryResult =
-  | { delivered: true }
-  | { delivered: false; reason: "demo" | "error"; message?: string };
-
-export async function submitInquiry(inquiry: Inquiry): Promise<InquiryResult> {
-  void inquiry;
-  // Local prototype: nothing leaves the browser.
-  return { delivered: false, reason: "demo" };
-}
-
-function longDate(isoDate: string) {
-  const [y, m, d] = isoDate.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(y, m - 1, d)));
-}
-
-/** A real, working fallback: opens the visitor's mail app with the inquiry. */
-export function inquiryMailto(inquiry: Inquiry, serviceLabel: string): string {
-  const subject = `Quote request: ${inquiry.vehicle || "vehicle"}`;
+export function bookingMailto(b: Booking): string {
+  const subject = `Booking request: ${b.vehicle || "vehicle"}`;
   const lines = [
-    `Name: ${inquiry.name}`,
-    `Email: ${inquiry.email}`,
-    inquiry.phone ? `Phone: ${inquiry.phone}` : null,
-    `Vehicle: ${inquiry.vehicle}`,
-    `Service: ${serviceLabel}`,
-    `Requested day: ${inquiry.date ? longDate(inquiry.date) : "No preference given"}`,
-    `Vehicle location: ${inquiry.location}`,
-    `Clean-out policy acknowledged: ${inquiry.acknowledged === "yes" ? "Yes" : "No"}`,
+    `Name: ${b.name}`,
+    `Email: ${b.email}`,
+    b.phone ? `Phone: ${b.phone}` : null,
+    `Vehicle: ${b.vehicle} (${sizeLabel(b.size)})`,
+    `Service: ${serviceLabel(b.service)}`,
+    `Listed price: ${listedPriceText(b.service, b.size) ?? "To be quoted"}`,
+    `Requested day: ${b.date ? longDate(b.date) : "No preference given"}`,
+    `Vehicle location: ${b.location}`,
+    `Will empty the vehicle first: ${b.acknowledged === "yes" ? "Yes" : "No"}`,
+    `Deposit: not paid online ($${site.deposit.amount} due to hold the day)`,
     "",
-    inquiry.details || "(No additional details)",
-    inquiry.photoNames.length
-      ? `\nPhotos to attach: ${inquiry.photoNames.join(", ")}`
-      : null,
+    b.details || "(No additional details)",
   ].filter((l) => l !== null);
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
