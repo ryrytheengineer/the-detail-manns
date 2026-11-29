@@ -102,15 +102,16 @@ closes on the site after that.
 
 Every price is in `src/data/services.ts`, copied from the price list Josh
 supplied on 29 November 2026: the four services and the full detail by
-vehicle size (sedan, SUV, truck), and the add-ons. The services page, the
+vehicle size (sedan, SUV, truck), the add-ons, and the three maintenance
+plans from his plan sheet. The services page, the
 homepage list and the booking form all read from that one file, so a price
 is changed in one place.
 
 ## Deposit
 
 Booking a day takes a deposit (`site.deposit` in `src/config/site.ts`:
-amount, whether it comes off the price, and the notice needed to move a
-day). The site shows every price but only ever charges the deposit.
+amount, whether it comes off the price, and the notice needed to move or
+cancel and keep it). The site shows every price but only ever charges the deposit.
 
 **How it works.** The last step of the booking form sends the booking to
 `/api/checkout`, which checks it again, makes sure the day is still open and
@@ -159,7 +160,6 @@ plainly that no payment was taken and offers a real `mailto:` hand-off.
 ## Before launch
 
 See the TODOs in `src/config/site.ts`, plus: connect Stripe with the live
-key and try a real booking, confirm the notice period for moving a day
-(`site.deposit.rescheduleNoticeHours`), connect the work calendar, full
+key and try a real booking, connect the work calendar, full
 review text, a favicon from the original logo artwork, and privacy policy
 and terms pages.

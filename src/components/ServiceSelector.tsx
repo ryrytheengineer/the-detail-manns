@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { clips } from "@/data/clips";
-import { fromPrice, services } from "@/data/services";
+import { fromPrice, maintenance, services, usd } from "@/data/services";
 import { Action, TextLink } from "./Action";
 import { Clip } from "./Clip";
 
@@ -82,6 +82,13 @@ export function ServiceSelector() {
               );
             })}
           </ul>
+          <p className="mt-6 max-w-[46ch] text-[0.9375rem] text-ink/65">
+            To keep a detailed car that way, there are weekly, monthly and quarterly{" "}
+            <TextLink href={`/services#${maintenance.slug}`} className="text-ink">
+              maintenance plans
+            </TextLink>{" "}
+            from {usd(Math.min(...maintenance.plans.map((p) => p.sedan)))} a visit.
+          </p>
         </div>
 
         <figure className="hidden lg:col-span-5 lg:col-start-8 lg:block">

@@ -140,6 +140,42 @@ export const fullDetail = {
   rates: [{ name: "Interior and exterior", sedan: 225, suv: 250, truck: 280 }] as Rate[],
 };
 
+/**
+ * Maintenance plans: regular, lighter visits after a full detail. Copied
+ * from the plan sheet Josh supplied on 29 November 2026. Prices are per
+ * visit. (The sheet also lists "savings" against the full detail price; it
+ * notes itself that maintenance is a lighter service, so those are price
+ * differences rather than discounts, and they are not shown on the site.)
+ */
+export const maintenance = {
+  slug: "maintenance",
+  plans: [
+    { name: "Weekly", note: "Every week. Ideal for consistently clean vehicles", sedan: 85, suv: 100, truck: 115 },
+    { name: "Monthly", note: "Every 4 weeks. Recommended for daily drivers", sedan: 150, suv: 175, truck: 200 },
+    { name: "Quarterly", note: "Every 3 months. Seasonal vehicle care", sedan: 195, suv: 220, truck: 250 },
+  ] as Rate[],
+  includes: {
+    title: "Included in each visit",
+    items: [
+      "Exterior hand wash",
+      "Wheel and tire cleaning",
+      "Tire dressing",
+      "Interior vacuuming",
+      "Interior surface wipe-down",
+      "Window cleaning, inside and out",
+      "Door jamb cleaning",
+      "Light spot cleaning",
+    ],
+  },
+  requirements: [
+    "An initial full detail at the regular price is required.",
+    "Customers must maintain scheduled appointments.",
+    "Excessive dirt, pet hair, stains and shampooing may incur additional charges.",
+    "A $50 cancellation fee applies with less than 24 hours' notice.",
+    "Travel fees apply outside the 20-mile service radius.",
+  ],
+};
+
 /** The price list's own note above the add-ons. */
 export const addOnsNote = "Discount price if you choose multiple services.";
 

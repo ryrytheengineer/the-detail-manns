@@ -80,10 +80,13 @@ export const site = {
     /** The deposit comes off the final price of the detail. */
     countsTowardTotal: true,
     /**
-     * Notice, in hours, a customer must give to move their day and keep the
-     * deposit. TODO(before launch): Josh said "24/48"; confirm which.
+     * Moving or cancelling. Josh asks for 24 to 48 hours' notice. With at
+     * least `noticeHours`, the customer can pick another day or have the
+     * deposit refunded; with less, the deposit is kept. (Confirmed by Josh,
+     * 29 November 2026; the maintenance plan sheet uses the same 24 hours.)
      */
-    rescheduleNoticeHours: 48,
+    noticeHours: 24,
+    noticeAskedHours: 48,
   },
 
   /**

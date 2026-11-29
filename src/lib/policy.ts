@@ -6,9 +6,9 @@ import { site } from "@/config/site";
  * Amounts and the notice period come from site.deposit.
  */
 export function depositPolicy() {
-  const { amount, countsTowardTotal, rescheduleNoticeHours: hours } = site.deposit;
+  const { amount, countsTowardTotal, noticeHours: hours, noticeAskedHours: asked } = site.deposit;
   const money = `$${amount}`;
   const holds = `A ${money} deposit holds your day.${countsTowardTotal ? " It comes off the final price." : ""}`;
-  const moving = `To move your day, tell Josh at least ${hours} hours before the appointment and the deposit moves with it. With less notice, or if you cancel, the deposit is not refunded. If Josh cannot make the day, it is refunded in full.`;
+  const moving = `Need to move or cancel? Please give ${hours} to ${asked} hours' notice. With at least ${hours} hours' notice you can pick another day or have the deposit refunded. With less than ${hours} hours' notice, the deposit is not refunded. If Josh cannot make the day, it is refunded in full.`;
   return { money, holds, moving, terms: `${holds} ${moving}` };
 }

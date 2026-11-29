@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
-import { addOns, addOnsNote, fullDetail, services, sizes, usd, type Rate } from "@/data/services";
+import { addOns, addOnsNote, fullDetail, maintenance, services, sizes, usd, type Rate } from "@/data/services";
 import { Action, TextLink } from "@/components/Action";
 import { Photo } from "@/components/Photo";
 import { Policies } from "@/components/Policies";
@@ -8,7 +8,7 @@ import { Policies } from "@/components/Policies";
 export const metadata: Metadata = {
   title: "Services and prices",
   description:
-    "Interior detailing, exterior detailing, paint correction and ceramic coating from The Detail Manns, with the full price list by vehicle size.",
+    "Interior detailing, exterior detailing, paint correction, ceramic coating and maintenance plans from The Detail Manns, with the full price list by vehicle size.",
 };
 
 /** Prices by vehicle size: one row per package, one column per size. */
@@ -120,6 +120,33 @@ export default function ServicesPage() {
             <Included {...fullDetail.includes} />
             <Action href={`/contact?service=${fullDetail.slug}#quote`} variant="solid-dark" className="self-start">
               Book a full detail
+            </Action>
+          </div>
+        </div>
+      </section>
+
+      <section id={maintenance.slug} className="room-sm border-t border-ink/15 bg-paper text-ink">
+        <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <h2 className="display display-lg">Maintenance plans.</h2>
+            <p className="mt-6 max-w-[40ch] text-ink/70">
+              Regular visits that keep a detailed car that way, priced per visit. Maintenance is a lighter service
+              than a full detail, and every plan starts with one.
+            </p>
+          </div>
+          <div className="flex flex-col gap-10 md:col-span-6 md:col-start-7">
+            <PriceTable caption="Maintenance plan prices, per visit" rates={maintenance.plans} />
+            <Included {...maintenance.includes} />
+            <div>
+              <h3 className="text-[0.875rem] font-medium">How the plans work</h3>
+              <ul className="mt-3 flex max-w-[52ch] flex-col gap-1.5 text-[0.9375rem] text-ink/70">
+                {maintenance.requirements.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            </div>
+            <Action href={`/contact?service=${fullDetail.slug}#quote`} variant="solid-dark" className="self-start">
+              Book the first full detail
             </Action>
           </div>
         </div>
