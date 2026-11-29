@@ -73,7 +73,7 @@ export function Walkaround() {
       const el = video.current;
       if (visible.current && el && el.duration) {
         const p = el.currentTime / el.duration;
-        if (head.current) head.current.style.transform = `translateX(${(p * 100).toFixed(2)}%)`;
+        if (head.current) head.current.style.transform = `translateX(calc(${p.toFixed(4)} * (100% - 2px)))`;
         if (range.current && !railHeld.current) range.current.value = String(Math.round(p * 1000));
       }
       raf = requestAnimationFrame(tick);
@@ -200,8 +200,11 @@ export function Walkaround() {
               className="peer absolute inset-0 z-10 h-full w-full cursor-ew-resize opacity-0"
             />
             <div className="rail absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 text-paper/30 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-amber" />
-            <div ref={head} className="pointer-events-none absolute inset-0">
-              <span className="absolute left-0 top-1 block h-7 w-0.5 bg-amber" />
+            {/* Clipped, so the travelling marker can never widen the page. */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div ref={head} className="absolute inset-0">
+                <span className="absolute left-0 top-1 block h-7 w-0.5 bg-amber" />
+              </div>
             </div>
           </div>
         </div>
