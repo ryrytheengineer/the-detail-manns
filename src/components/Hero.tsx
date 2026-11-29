@@ -39,8 +39,8 @@ export function Hero() {
 
         <div className="fade [animation-delay:700ms] lg:col-span-4 lg:col-start-9 lg:pb-1.5">
           <p className="lead max-w-[36ch] text-paper/80">
-            Interior and exterior detailing, paint correction and ceramic coating. Josh and Ryan do the work by
-            hand, and they come to you.
+            Specializes in interior and exterior detailing, paint correction, and ceramic coatings. Delivering
+            professional services to your doorstep.
           </p>
           <div className="mt-6 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:flex-wrap sm:items-center">
             <Action href={site.bookHref} className="h-14 w-full text-base sm:h-[3.25rem] sm:w-auto sm:text-[0.9375rem]">
