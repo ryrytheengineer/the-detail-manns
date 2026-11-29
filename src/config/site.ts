@@ -16,6 +16,11 @@ type Unverified<T> = {
 export const site = {
   name: "The Detail Manns",
   owner: "Josh Manns",
+  /** The people who do the work, in the order they are listed. */
+  team: [
+    { name: "Josh Manns", role: "Owner and detailer" },
+    { name: "Ryan", role: "Detailer" },
+  ],
   url: "https://thedetailmanns.com",
   description:
     "Interior and exterior detailing, paint correction and ceramic coating by Josh Manns, a Care Tech trained detailer.",

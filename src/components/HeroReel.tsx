@@ -12,7 +12,7 @@ const STILL_MS = 6500;
  * The opening pictures, cut like two shots of a film: the van on the road,
  * then a slow dissolve to a real photograph of Josh at work, held with a
  * very slow push in, then back. Between them they say the two things the
- * headline's sentence says: he comes to you, and he does the work by hand.
+ * headline's sentence says: they come to you, and the work is done by hand.
  *
  * The photograph is also what a visitor sees if they ask for reduced motion
  * or their phone refuses to autoplay video, so the page never opens on a

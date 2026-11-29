@@ -98,6 +98,14 @@ Limits to know: picking a day sends a request, it does not write to the
 calendar. Josh adds the job to his calendar when he confirms, and the day
 closes on the site after that.
 
+## Team and exotics
+
+The team section's names and roles are `site.team` in `src/config/site.ts`.
+Its photograph and the three in the "Exotics" section are in
+`public/images/team` (resized, with camera location data removed). The team
+photo is a wide crop with its shadows opened slightly, because both men are
+standing in shade; nothing else in it was changed.
+
 ## Prices
 
 Every price is in `src/data/services.ts`, copied from the price list Josh

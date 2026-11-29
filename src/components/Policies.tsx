@@ -26,7 +26,7 @@ export function Policies() {
   const items = [
     [`$${site.deposit.amount} deposit`, text.deposit],
     ["Moving or cancelling", text.moving],
-    ["Empty the car before Josh arrives", text.cleanOut],
+    ["Empty the car before we arrive", text.cleanOut],
     [`Outside ${site.policies.travel.includedMiles} miles`, text.travel],
   ];
   return (

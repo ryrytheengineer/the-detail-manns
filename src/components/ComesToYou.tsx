@@ -4,7 +4,7 @@ import { RawPhoto } from "./Photo";
 const steps = [
   { title: "Book", body: `Choose the service and an open day on the calendar, and hold it with a $${site.deposit.amount} deposit.` },
   { title: "Confirm", body: "Josh confirms the details and the price for your vehicle. The deposit comes off it." },
-  { title: "Detail", body: "Josh comes to you. Empty the car first, then the work is done by hand." },
+  { title: "Detail", body: "We come to you. Empty the car first, then the work is done by hand." },
   { title: "Walkaround", body: "The finished car is filmed. Those clips are the footage on this page." },
 ];
 
@@ -27,7 +27,7 @@ export function ComesToYou() {
         <div className="md:col-span-4 md:col-start-9">
           <h2 className="display display-xl text-paper">We come to you.</h2>
           <p className="lead mt-6 max-w-[34ch] text-silver">
-            Josh arrives in the van with what the job needs. You do not have to take the car anywhere.
+            We arrive in the van with what the job needs. You do not have to take the car anywhere.
           </p>
           <p className="mt-4 max-w-[38ch] text-[0.9375rem] text-silver">
             Travel is included within {includedMiles} miles{from ? ` of ${from}` : ""}. Beyond that,{" "}
