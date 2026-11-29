@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { Providers } from "@/components/Providers";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MobileBar } from "@/components/MobileBar";
+import { PlayOnTouch } from "@/components/PlayOnTouch";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <SiteFooter />
           <MobileBar />
+          <PlayOnTouch />
         </Providers>
       </body>
     </html>

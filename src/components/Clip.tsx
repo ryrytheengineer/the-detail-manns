@@ -1,12 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { clips, type ClipKey } from "@/data/clips";
 
 /**
  * A muted, looping walkaround clip. Plays only while on screen and never
- * autoplays for visitors who ask for reduced motion (they get the poster).
+ * autoplays for visitors who ask for reduced motion (they get the still).
+ *
+ * The still is a separate image under the film, not the video's `poster`:
+ * iPhones fit a poster inside the frame instead of filling it, which leaves
+ * empty bands either side until the film starts, and never starts the film
+ * at all in Low Power Mode. The film fades in over the still once it is
+ * actually playing.
  */
 export function Clip({
   id,
@@ -16,8 +23,11 @@ export function Clip({
   timecode,
   fadeLoop,
   desktopOnly,
+  sizes = "(min-width: 1024px) 42vw, 100vw",
   className = "",
 }: {
+  /** How wide the clip is shown, for the still (same form as an image's `sizes`). */
+  sizes?: string;
   /** On phones show the poster only and never load the video (grids of several clips). */
   desktopOnly?: boolean;
   /** For clips whose last frame does not match the first: fade out, restart, fade in. */
@@ -37,6 +47,7 @@ export function Clip({
   const ref = useRef<HTMLVideoElement>(null);
   const readout = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -90,15 +101,25 @@ export function Clip({
 
   return (
     <>
+      <Image
+        src={`/video/${clip.file}.jpg`}
+        alt=""
+        fill
+        sizes={sizes}
+        className={`${ungraded ? "" : "photo-grade"} object-cover ${className}`}
+      />
       <video
         ref={ref}
+        data-auto=""
         muted
         loop={!fadeLoop}
         playsInline
         preload={eager ? "auto" : "none"}
-        poster={`/video/${clip.file}.jpg`}
         aria-label={clip.alt}
-        className={`${ungraded ? "" : "photo-grade"} absolute inset-0 h-full w-full object-cover ${fadeLoop ? "transition-opacity duration-[900ms]" : ""} ${className}`}
+        onPlaying={() => setPlaying(true)}
+        className={`${ungraded ? "" : "photo-grade"} absolute inset-0 h-full w-full object-cover transition-opacity ${
+          fadeLoop ? "duration-[900ms]" : "delay-75 duration-500"
+        } ${playing ? "opacity-100" : "opacity-0"} ${className}`}
       >
         {"small" in clip && clip.small && (
           <source media="(max-width: 767px)" src={`/video/${clip.small}.mp4`} type="video/mp4" />

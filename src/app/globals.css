@@ -173,6 +173,14 @@ body {
   transition: transform 9s linear;
 }
 
+/* A phone that will not start a film by itself (Low Power Mode) draws its
+   own play button over it. The site shows a still and its own prompt. */
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 /* Fine film grain over footage and photographs. */
 .grain::after {
   content: "";

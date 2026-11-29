@@ -78,6 +78,22 @@ available.
 Clips play only while on screen and do not autoplay for visitors with
 reduced motion turned on.
 
+**Phones.** Three things are handled for iPhones in particular, so keep
+them if you add a video:
+
+- Each film sits on top of its still as a separate image (`<file>.jpg`), and
+  fades in once it is playing. The video `poster` attribute is not used:
+  iPhones fit a poster inside the frame instead of filling it, which leaves
+  empty bands beside it.
+- A phone in Low Power Mode will not start a video until the page has been
+  touched. Films that should be running carry `data-auto`, and
+  `src/components/PlayOnTouch.tsx` starts any that are on screen when the
+  page is tapped. Until then the walkaround shows "Tap to play".
+- Press and drag follows a finger with touch events and only takes hold
+  once the finger has moved sideways, so a vertical swipe over the clip
+  still scrolls the page. The rail under the clip takes hold at once.
+  Both are in `useDrag` in `src/components/Walkaround.tsx`.
+
 ## Booking calendar
 
 The booking form shows a month calendar. A day can be requested when it is a

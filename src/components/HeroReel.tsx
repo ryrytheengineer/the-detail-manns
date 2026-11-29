@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { vanRoad } from "@/data/clips";
@@ -26,6 +27,7 @@ export function HeroReel() {
   const loaded = useRef(false);
   const [stillLoaded, setStillLoaded] = useState(false);
   const [shot, setShot] = useState<"film" | "still">("film");
+  const [rolling, setRolling] = useState(false);
   const reduce = useReducedMotion();
   // The photograph is only ever shown once it has actually loaded.
   const still = stillLoaded && (reduce || shot === "still");
@@ -98,20 +100,39 @@ export function HeroReel() {
         {/* The photograph is brighter than the film, so it gets its own shade under the words. */}
         <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-ink via-ink/50 to-transparent" />
       </div>
-      <video
-        ref={video}
-        muted
-        playsInline
-        preload="auto"
-        poster={`/video/${vanRoad.file}.jpg`}
-        aria-label={vanRoad.alt}
-        className={`film-grade absolute inset-0 h-full w-full object-cover object-[47%_50%] transition-opacity duration-[1600ms] ease-in-out md:object-[50%_100%] ${
-          still ? "opacity-0" : "opacity-100"
-        }`}
+      {/* The film, over its own first frame as a still. The still is a separate image
+          because iPhones letterbox a video's poster instead of filling the frame. */}
+      <div
+        className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${still ? "opacity-0" : "opacity-100"}`}
       >
-        <source media="(max-width: 767px)" src={`/video/${vanRoad.small}.mp4`} type="video/mp4" />
-        <source src={`/video/${vanRoad.file}.mp4`} type="video/mp4" />
-      </video>
+        <Image
+          src={`/video/${vanRoad.file}.jpg`}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="film-grade object-cover object-[47%_50%] md:object-[50%_100%]"
+        />
+        <video
+          ref={video}
+          data-auto=""
+          muted
+          playsInline
+          preload="auto"
+          aria-label={vanRoad.alt}
+          onPlaying={() => {
+            setRolling(true);
+            // Started by a tap after the phone refused to start it: cut back to the film.
+            setShot("film");
+          }}
+          className={`film-grade absolute inset-0 h-full w-full object-cover object-[47%_50%] transition-opacity delay-75 duration-500 md:object-[50%_100%] ${
+            rolling ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source media="(max-width: 767px)" src={`/video/${vanRoad.small}.mp4`} type="video/mp4" />
+          <source src={`/video/${vanRoad.file}.mp4`} type="video/mp4" />
+        </video>
+      </div>
     </>
   );
 }
