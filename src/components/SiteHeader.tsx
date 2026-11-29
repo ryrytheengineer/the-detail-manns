@@ -57,7 +57,7 @@ export function SiteHeader() {
         <Link
           href="/"
           onClick={close}
-          className="slab justify-self-start text-[1.1875rem] leading-none text-paper"
+          className="tap slab justify-self-start text-[1.1875rem] leading-none text-paper"
         >
           {site.name}
         </Link>

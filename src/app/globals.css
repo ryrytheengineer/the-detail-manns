@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* v10b: van livery with striping */
+/* v11: phone pass */
 
 /* ── Design tokens ─────────────────────────────────────────────
    The site wears the same livery as the van: black body, amber and
@@ -212,6 +212,18 @@ body {
   .fifty,
   .fifty-line {
     display: none;
+  }
+}
+
+/* Text links: a larger invisible hit area on touch screens. */
+.tap {
+  position: relative;
+}
+@media (pointer: coarse) {
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -0.8rem -0.5rem;
   }
 }
 

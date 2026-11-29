@@ -10,14 +10,19 @@ export function QuoteSection({ heading = "Tell Josh about the car." }: { heading
       <div className="gutter">
         <SectionHeader label="Book" meta="Free quote" tone="paint" />
       </div>
-      <div className="gutter mt-10 grid gap-x-12 gap-y-14 md:mt-14 lg:grid-cols-12">
+      <div className="gutter mt-10 grid gap-x-12 gap-y-12 md:mt-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
         <div className="lg:col-span-5">
           <h2 className="display display-lg max-w-[12ch] text-paper">{heading}</h2>
           <p className="mt-8 max-w-[36ch] text-[1.0625rem] leading-[1.5] text-paper/70">
             Quotes are free. Share the vehicle, what you want done and the day
             you would like. Josh replies with a price and confirms the day.
           </p>
-          <dl className="mt-10 border-t border-paper/25 text-[0.9375rem]">
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
+          <QuoteForm />
+        </div>
+        <div className="lg:col-span-5 lg:row-start-2">
+          <dl className="border-t border-paper/25 text-[0.9375rem]">
             <div className="flex justify-between gap-6 border-b border-paper/25 py-4">
               <dt className="text-paper/70">Email</dt>
               <dd>
@@ -30,7 +35,7 @@ export function QuoteSection({ heading = "Tell Josh about the car." }: { heading
               <div className="flex justify-between gap-6 border-b border-paper/25 py-4">
                 <dt className="text-paper/70">Phone</dt>
                 <dd>
-                  <a href={site.phoneHref} className="text-paper underline decoration-current/35 underline-offset-[0.3em] hover:decoration-current">
+                  <a href={site.phoneHref} className="tap text-paper underline decoration-current/35 underline-offset-[0.3em] hover:decoration-current">
                     {site.phone.value}
                   </a>
                 </dd>
@@ -52,9 +57,6 @@ export function QuoteSection({ heading = "Tell Josh about the car." }: { heading
           <div className="mt-12">
             <Policies />
           </div>
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <QuoteForm />
         </div>
       </div>
     </section>

@@ -44,7 +44,7 @@ export function TextLink({
   className?: string;
   external?: boolean;
 }) {
-  const cls = `underline decoration-current/35 decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] duration-300 hover:decoration-current ${className}`;
+  const cls = `tap underline decoration-current/35 decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] duration-300 hover:decoration-current ${className}`;
   if (external || href.startsWith("mailto:")) {
     return (
       <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

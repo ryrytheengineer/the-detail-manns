@@ -2,7 +2,6 @@ import Image from "next/image";
 import { site } from "@/config/site";
 import { credentials } from "@/data/content";
 import { Photo } from "./Photo";
-import { ScrollText } from "./ScrollText";
 import { SectionHeader } from "./SectionHeader";
 
 /** The manifesto. The one light section on the page, set on the palette's silver. */
@@ -11,11 +10,10 @@ export function Standard() {
     <section id="about" className="bg-silver py-24 text-ink md:py-36">
       <div className="gutter">
         <SectionHeader label="The standard" meta={`${site.owner}, owner and detailer`} tone="light" />
-        <h2 className="sr-only">The standard</h2>
-        <ScrollText
-          className="display display-xl mt-10 max-w-[20ch] md:mt-14 md:max-w-[19ch]"
-          text="Every car deserves to look its best. So the work is done by hand, with the right product for each surface, and it is finished when it is right."
-        />
+                <h2 className="display mt-10 max-w-[20ch] text-[2.375rem] md:mt-14 md:max-w-[19ch] md:text-[clamp(2.75rem,7.2vw,7.75rem)]">
+          Every car deserves to look its best. So the work is done by hand, with the right product for each
+          surface, and it is finished when it is right.
+        </h2>
 
         <div className="mt-20 grid gap-x-12 gap-y-14 md:mt-32 md:grid-cols-12">
           <figure className="-mr-[clamp(1.25rem,4vw,3.5rem)] md:order-2 md:col-span-5 md:col-start-8">

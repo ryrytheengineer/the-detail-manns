@@ -15,8 +15,11 @@ export function Clip({
   ungraded,
   timecode,
   fadeLoop,
+  desktopOnly,
   className = "",
 }: {
+  /** On phones show the poster only and never load the video (grids of several clips). */
+  desktopOnly?: boolean;
   /** For clips whose last frame does not match the first: fade out, restart, fade in. */
   fadeLoop?: boolean;
   id?: ClipKey;
@@ -38,6 +41,7 @@ export function Clip({
   useEffect(() => {
     const el = ref.current;
     if (!el || reduce) return;
+    if (desktopOnly && window.matchMedia("(max-width: 767px)").matches) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) el.play().catch(() => {});
@@ -47,7 +51,7 @@ export function Clip({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [reduce]);
+  }, [reduce, desktopOnly]);
 
   useEffect(() => {
     const el = ref.current;

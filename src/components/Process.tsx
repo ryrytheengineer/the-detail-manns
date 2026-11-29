@@ -24,7 +24,7 @@ export function Process() {
         <SectionHeader label="Process" meta={`${steps.length} steps`} />
       </div>
 
-      <div className="relative mt-8 h-[72svh] min-h-[26rem] md:mt-10 md:h-[92svh]">
+      <div className="relative mt-8 h-[30rem] md:mt-10 md:h-[92svh] md:min-h-[26rem]">
         {/* The photo, cut on the rake and faded into the page on the left. */}
         <div className="grain absolute inset-0 overflow-hidden" style={{ clipPath: cut }}>
           {/* The real van, parked on a customer's street. Pushed right so it clears the headline. */}

@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import { site } from "@/config/site";
 import { Providers } from "@/components/Providers";
 import { SiteHeader } from "@/components/SiteHeader";
+import { MobileBar } from "@/components/MobileBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <MobileBar />
         </Providers>
       </body>
     </html>

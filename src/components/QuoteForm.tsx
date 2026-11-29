@@ -250,11 +250,11 @@ export function QuoteForm() {
 
       <fieldset aria-describedby={serviceError ? "q-service-err" : undefined}>
         <legend className="text-[0.875rem] text-paper/70">Service</legend>
-        <div className="mt-3 grid grid-cols-1 gap-px border border-paper/25 bg-paper/25 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-2 gap-px border border-paper/25 bg-paper/25">
           {quoteServiceOptions.map((opt) => (
             <label
               key={opt.value}
-              className="relative flex min-h-12 cursor-pointer items-center bg-graphite px-4 py-3 text-[0.9375rem] text-paper/70 transition-colors duration-200 hover:text-paper has-[:checked]:bg-amber has-[:checked]:font-medium has-[:checked]:text-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-[1.5px] has-[:focus-visible]:outline-offset-[-4px] has-[:focus-visible]:outline-amber"
+              className="relative flex min-h-12 cursor-pointer items-center bg-graphite px-3 py-3 text-[0.9375rem] leading-snug text-paper/70 sm:px-4 transition-colors duration-200 hover:text-paper has-[:checked]:bg-amber has-[:checked]:font-medium has-[:checked]:text-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-[1.5px] has-[:focus-visible]:outline-offset-[-4px] has-[:focus-visible]:outline-amber"
             >
               <input
                 type="radio"

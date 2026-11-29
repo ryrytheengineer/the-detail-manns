@@ -1,36 +1,18 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 import type { Pair } from "@/lib/beforeAfter";
 import { RawPhoto } from "./Photo";
 
 /**
  * Before / after comparison. Drag anywhere on the frame, or focus the handle
- * and use the arrow keys. Nudges itself once when first scrolled into view so
- * it is obvious the frame can be dragged.
+ * and use the arrow keys.
  */
 function Slider({ pair }: { pair: Pair }) {
   const [pos, setPos] = useState(50);
   const frame = useRef<HTMLDivElement>(null);
-  const inView = useInView(frame, { once: true, amount: 0.6 });
-  const reduce = useReducedMotion();
-  const touched = useRef(false);
   const id = useId();
-
-  useEffect(() => {
-    if (!inView || reduce) return;
-    const controls = animate(50, [50, 68, 38, 50], {
-      duration: 2.2,
-      ease: [0.65, 0, 0.35, 1],
-      delay: 0.3,
-      onUpdate: (v) => {
-        if (!touched.current) setPos(v);
-      },
-    });
-    return () => controls.stop();
-  }, [inView, reduce]);
 
   function fromPointer(e: React.PointerEvent) {
     const r = frame.current!.getBoundingClientRect();
@@ -45,7 +27,6 @@ function Slider({ pair }: { pair: Pair }) {
       className="grain relative w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-graphite"
       style={{ aspectRatio: pair.aspect, maxHeight: "80svh" }}
       onPointerDown={(e) => {
-        touched.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
         fromPointer(e);
       }}
@@ -80,8 +61,7 @@ function Slider({ pair }: { pair: Pair }) {
         step={1}
         value={Math.round(pos)}
         onChange={(e) => {
-          touched.current = true;
-          setPos(Number(e.target.value));
+            setPos(Number(e.target.value));
         }}
         className="absolute bottom-0 left-0 h-3 w-full opacity-0 focus-visible:opacity-100"
       />

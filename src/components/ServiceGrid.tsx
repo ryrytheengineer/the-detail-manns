@@ -20,7 +20,7 @@ export function ServiceGrid() {
               href={`/services#${s.slug}`}
               className="group relative block aspect-[9/16] max-h-[80svh] w-full overflow-hidden bg-graphite focus-visible:outline-offset-[-3px]"
             >
-              <Clip id={s.clip} ungraded className="transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.04]" />
+              <Clip id={s.clip} ungraded desktopOnly className="transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.04]" />
               <div aria-hidden className="fifty" />
               <span aria-hidden className="fifty-line" />
               <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink/60 to-transparent" />

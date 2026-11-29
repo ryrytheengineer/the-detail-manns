@@ -138,10 +138,10 @@ export function DatePicker({
           {title}
         </p>
         <div className="flex gap-px">
-          <button type="button" onClick={() => step(-1)} disabled={!canPrev} aria-label="Previous month" className="flex h-9 w-9 items-center justify-center text-paper transition-opacity disabled:opacity-25">
+          <button type="button" onClick={() => step(-1)} disabled={!canPrev} aria-label="Previous month" className="flex h-11 w-11 items-center justify-center text-paper transition-opacity disabled:opacity-25">
             <ChevronLeft size={18} strokeWidth={1.5} />
           </button>
-          <button type="button" onClick={() => step(1)} disabled={!canNext} aria-label="Next month" className="flex h-9 w-9 items-center justify-center text-paper transition-opacity disabled:opacity-25">
+          <button type="button" onClick={() => step(1)} disabled={!canNext} aria-label="Next month" className="flex h-11 w-11 items-center justify-center text-paper transition-opacity disabled:opacity-25">
             <ChevronRight size={18} strokeWidth={1.5} />
           </button>
         </div>
