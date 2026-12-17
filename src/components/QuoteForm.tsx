@@ -467,7 +467,7 @@ export function QuoteForm() {
                     <span className="text-paper">
                       {service}, {size}: {listed}
                     </span>{" "}
-                    on the price list ({priced.basis}).{" "}
+                    on the price list ({priced.basis}). {site.policies.condition}{" "}
                     <TextLink href="/services" className="text-paper/70">
                       See every price
                     </TextLink>

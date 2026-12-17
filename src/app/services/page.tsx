@@ -1,51 +1,16 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
-import { addOns, addOnsNote, fullDetail, maintenance, services, sizes, usd, type Rate } from "@/data/services";
+import { addOns, addOnsNote, fullDetail, maintenance, services } from "@/data/services";
 import { Action, TextLink } from "@/components/Action";
 import { Photo } from "@/components/Photo";
 import { Policies } from "@/components/Policies";
+import { PriceTable } from "@/components/PriceTable";
 
 export const metadata: Metadata = {
   title: "Services and prices",
   description:
     "Interior detailing, exterior detailing, paint correction, ceramic coating and maintenance plans from The Detail Manns, with the full price list by vehicle size.",
 };
-
-/** Prices by vehicle size: one row per package, one column per size. */
-function PriceTable({ caption, rates }: { caption: string; rates: Rate[] }) {
-  return (
-    <table className="w-full border-collapse text-left text-[0.9375rem]">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr className="border-b border-line text-[0.8125rem] text-silver">
-          <th scope="col" className="py-2.5 pr-4 font-normal">
-            <span className="sr-only">Package</span>
-          </th>
-          {sizes.map((s) => (
-            <th key={s.value} scope="col" className="w-[3.75rem] py-2.5 text-right font-normal sm:w-24">
-              {s.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rates.map((r) => (
-          <tr key={r.name} className="border-b border-line align-baseline">
-            <th scope="row" className="py-3.5 pr-4 font-normal">
-              {r.name}
-              {r.note && <span className="mt-0.5 block text-[0.8125rem] text-silver">{r.note}</span>}
-            </th>
-            {sizes.map((s) => (
-              <td key={s.value} className="meta whitespace-nowrap py-3.5 text-right">
-                {usd(r[s.value])}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
 
 function Included({ title, items }: { title: string; items: string[] }) {
   return (
@@ -67,8 +32,8 @@ export default function ServicesPage() {
         <div className="gutter grid gap-8 md:grid-cols-12 md:items-end">
           <h1 className="display display-hero text-paper md:col-span-8">The work, and what it costs.</h1>
           <p className="lead max-w-[38ch] text-silver md:col-span-4">
-            Every price, by vehicle size, from the {site.ratesAsOf} price list. Booking takes a $
-            {site.deposit.amount} deposit, which comes off the price.
+            Every price, by vehicle size, from the {site.ratesAsOf} price list. {site.policies.condition} Booking
+            takes a ${site.deposit.amount} deposit, which comes off the price.
           </p>
         </div>
       </section>
@@ -131,7 +96,14 @@ export default function ServicesPage() {
             <h2 className="display display-lg">Maintenance plans.</h2>
             <p className="mt-6 max-w-[40ch] text-silver">
               Regular visits that keep a detailed car that way, priced per visit. Maintenance is a lighter service
-              than a full detail, and every plan starts with one.
+              than a full detail, and every plan starts with one. {maintenance.perks.join(", ")}.
+            </p>
+            <p className="mt-4 max-w-[40ch] text-silver">
+              Running more than one vehicle for a business?{" "}
+              <TextLink href="/fleet" className="text-paper">
+                Fleet detailing
+              </TextLink>{" "}
+              comes with volume discounts.
             </p>
           </div>
           <div className="flex flex-col gap-10 md:col-span-6 md:col-start-7">

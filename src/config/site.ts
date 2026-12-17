@@ -118,6 +118,8 @@ export const site = {
    * with or without a figure.
    */
   policies: {
+    /** Josh, 17 December 2026: applies to every detail. */
+    condition: "Prices can increase depending on the condition of the vehicle.",
     cleanOut: {
       /** e.g. "$25". TODO(before launch): set the fee, or leave null to say "a fee". */
       fee: null as string | null,
@@ -133,6 +135,7 @@ export const site = {
 
   nav: [
     { href: "/services", label: "Services" },
+    { href: "/fleet", label: "Fleet" },
     { href: "/#work", label: "Work" },
     { href: "/#about", label: "About" },
     { href: "/contact", label: "Contact" },

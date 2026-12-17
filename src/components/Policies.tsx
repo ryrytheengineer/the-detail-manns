@@ -24,6 +24,7 @@ export function policyText() {
 export function Policies() {
   const text = policyText();
   const items = [
+    ["Price depends on condition", site.policies.condition],
     [`$${site.deposit.amount} deposit`, text.deposit],
     ["Moving or cancelling", text.moving],
     ["Empty the car before we arrive", text.cleanOut],

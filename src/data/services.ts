@@ -145,19 +145,19 @@ export const fullDetail = {
 };
 
 /**
- * Maintenance plans: regular, lighter visits after a full detail. Copied
- * from the plan sheet Josh supplied on 29 November 2026. Prices are per
- * visit. (The sheet also lists "savings" against the full detail price; it
- * notes itself that maintenance is a lighter service, so those are price
- * differences rather than discounts, and they are not shown on the site.)
+ * Maintenance plans: regular, lighter visits after a full detail. Prices
+ * per visit are from Josh's updated sheet of 17 December 2026 (they replace
+ * the 29 November plan sheet). The same plans are offered to fleets.
  */
 export const maintenance = {
   slug: "maintenance",
   plans: [
-    { name: "Weekly", note: "Every week. Ideal for consistently clean vehicles", sedan: 85, suv: 100, truck: 115 },
-    { name: "Monthly", note: "Every 4 weeks. Recommended for daily drivers", sedan: 150, suv: 175, truck: 200 },
-    { name: "Quarterly", note: "Every 3 months. Seasonal vehicle care", sedan: 195, suv: 220, truck: 250 },
+    { name: "Weekly", note: "Every week. Ideal for consistently clean vehicles", sedan: 100, suv: 115, truck: 130 },
+    { name: "Monthly", note: "Every 4 weeks. Recommended for daily drivers", sedan: 175, suv: 200, truck: 225 },
+    { name: "Quarterly", note: "Every 3 months. Seasonal vehicle care", sedan: 200, suv: 225, truck: 250 },
   ] as Rate[],
+  /** What a plan gives you, from the 17 December sheet. */
+  perks: ["Consistent care", "Convenient mobile service", "Priority scheduling"],
   includes: {
     title: "Included in each visit",
     items: [
@@ -172,12 +172,28 @@ export const maintenance = {
     ],
   },
   requirements: [
-    "An initial full detail at the regular price is required.",
+    "An initial full detail at the regular price is required to qualify.",
+    "Pricing varies by vehicle size and condition.",
     "Customers must maintain scheduled appointments.",
     "Excessive dirt, pet hair, stains and shampooing may incur additional charges.",
     "A $50 cancellation fee applies with less than 24 hours' notice.",
     "Travel fees apply outside the 20-mile service radius.",
   ],
+};
+
+/**
+ * Fleet detailing: commercial vehicles, company cars, work trucks and vans.
+ * Volume discounts from Josh's fleet notes of 17 December 2026.
+ */
+export const fleet = {
+  slug: "fleet",
+  discounts: [
+    { vehicles: "2 to 4 vehicles", discount: "5% off" },
+    { vehicles: "5 to 9 vehicles", discount: "10% off" },
+    { vehicles: "10 to 19 vehicles", discount: "15% off" },
+    { vehicles: "20 or more vehicles", discount: "Custom pricing" },
+  ],
+  pricingNote: "Pricing varies based on vehicle size, condition, number of vehicles and service frequency.",
 };
 
 /** The price list's own note above the add-ons. */

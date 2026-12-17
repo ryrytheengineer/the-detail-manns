@@ -24,7 +24,7 @@ export function ServiceSelector() {
         <div className="lg:col-span-6">
           <h2 className="display display-xl max-w-[12ch]">Four kinds of work, all by hand.</h2>
           <p className="lead mt-6 max-w-[40ch] text-silver">
-            Book one, or combine them. Every car arrives in a different state, so the work is adjusted to yours.
+            Book one, or combine them. Every car arrives in a different state, so the work is adjusted to yours, and the price can go up with its condition.
           </p>
 
           <ul className="mt-12 border-t border-line lg:mt-16">
