@@ -71,7 +71,7 @@ export const site = {
   },
 
   /** Prices come from the price list Josh supplied on 29 November 2026. */
-  ratesAsOf: "November 2026",
+  ratesAsOf: "2027",
 
   /**
    * Booking deposit, paid through Stripe when a customer picks a day
@@ -118,8 +118,10 @@ export const site = {
    * with or without a figure.
    */
   policies: {
-    /** Josh, 17 December 2026: applies to every detail. */
-    condition: "Prices can increase depending on the condition of the vehicle.",
+    /** Applies to every price on the site (2027 menu). */
+    condition: "All prices are starting prices. The final quote depends on the vehicle's size and condition and the services requested.",
+    /** 2027 menu. */
+    minimum: { charge: "$135", note: "Maintenance members are exempt." },
     cleanOut: {
       /** e.g. "$25". TODO(before launch): set the fee, or leave null to say "a fee". */
       fee: null as string | null,
@@ -128,8 +130,8 @@ export const site = {
       includedMiles: 20,
       /** Where the radius is measured from, e.g. "Raleigh". TODO(before launch): confirm. */
       from: null as string | null,
-      /** e.g. "$2 per mile". TODO(before launch): set, or leave null to say "a travel charge". */
-      fee: null as string | null,
+      /** 2027 menu: charged on round-trip miles beyond the 20-mile one-way radius. */
+      fee: "$1.50 per additional round-trip mile" as string | null,
     },
   },
 

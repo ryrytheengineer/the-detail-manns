@@ -37,8 +37,9 @@ export function ComesToYou() {
             We bring everything we need to you. Enjoy professional detailing from the comfort of your home or workplace.
           </p>
           <p className="mt-4 max-w-[38ch] text-[0.9375rem] text-silver">
-            Travel is included within {includedMiles} miles{from ? ` of ${from}` : ""}. Beyond that,{" "}
-            {fee ? `a travel charge of ${fee}` : "a travel charge"} is added to your price.
+            Travel is included within {includedMiles} miles one way{from ? ` of ${from}` : ""}. Beyond that,{" "}
+            {fee ? `a travel charge of ${fee}` : "a travel charge"} is added to your price. There is a{" "}
+            {site.policies.minimum.charge} minimum mobile service charge.
           </p>
         </div>
       </div>

@@ -87,8 +87,8 @@ export default function FleetPage() {
           <div className="md:col-span-5">
             <h2 className="display display-lg">Stay clean year-round and save.</h2>
             <p className="mt-6 max-w-[40ch] text-silver">
-              Keep your vehicles looking their best with scheduled maintenance detailing. Choose weekly, monthly or
-              quarterly service at discounted rates.
+              Keep your vehicles looking their best with scheduled maintenance detailing. Choose weekly, biweekly,
+              monthly or quarterly service at discounted rates.
             </p>
             <ul className="mt-8 flex flex-col gap-2 text-[0.9375rem]">
               {maintenance.perks.map((p) => (

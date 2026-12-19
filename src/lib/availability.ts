@@ -4,8 +4,9 @@ import { heldDates } from "./deposits";
 /**
  * Availability from a calendar feed.
  *
- * Josh's work calendar is read through its private iCal (.ics) address, set
- * as CALENDAR_ICS_URL in .env.local. Google Calendar, Apple iCloud and
+ * Josh's calendars are read through their private iCal (.ics) addresses, set
+ * as CALENDAR_ICS_URL (several separated by commas) in .env.local and on
+ * Vercel. A day busy on any of them is taken. Google Calendar, Apple iCloud and
  * Outlook all provide one. The address stays on the server: the browser only
  * ever receives a list of dates, never event names or times.
  *
@@ -186,14 +187,21 @@ export async function getAvailability(): Promise<Availability> {
   const held = await heldDates(from, to);
   const merge = (...lists: string[][]) => [...new Set(lists.flat())].sort();
 
-  const url = process.env.CALENDAR_ICS_URL;
-  if (!url) return { source: "none", blocked: merge(closed, held), from, to };
+  // One or more feeds (Josh's business and personal calendars), separated by commas, spaces or new lines.
+  const urls = (process.env.CALENDAR_ICS_URL ?? "").split(/[\s,]+/).filter(Boolean);
+  if (!urls.length) return { source: "none", blocked: merge(closed, held), from, to };
 
   try {
-    // webcal:// is just https:// under another name.
-    const res = await fetch(url.replace(/^webcal:/i, "https:"), { next: { revalidate: 300 } });
-    if (!res.ok) throw new Error(`Calendar feed answered ${res.status}`);
-    return { source: "calendar", blocked: merge(busyDates(await res.text(), from, to, timeZone), closed, held), from, to };
+    // Every feed must be read: a day busy on any calendar is taken, so a missing feed could double-book.
+    const busy = await Promise.all(
+      urls.map(async (url) => {
+        // webcal:// is just https:// under another name.
+        const res = await fetch(url.replace(/^webcal:/i, "https:"), { next: { revalidate: 300 } });
+        if (!res.ok) throw new Error(`A calendar feed answered ${res.status}`);
+        return busyDates(await res.text(), from, to, timeZone);
+      }),
+    );
+    return { source: "calendar", blocked: merge(...busy, closed, held), from, to };
   } catch (err) {
     console.error("[availability] could not read the calendar feed:", err);
     return { source: "error", blocked: merge(closed, held), from, to };

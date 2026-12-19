@@ -83,7 +83,7 @@ export function ServiceSelector() {
             })}
           </ul>
           <p className="mt-6 max-w-[46ch] text-[0.9375rem] text-silver">
-            To keep a detailed car that way, there are weekly, monthly and quarterly{" "}
+            To keep a detailed car that way, there are weekly, biweekly, monthly and quarterly{" "}
             <TextLink href={`/services#${maintenance.slug}`} className="text-paper">
               maintenance plans
             </TextLink>{" "}

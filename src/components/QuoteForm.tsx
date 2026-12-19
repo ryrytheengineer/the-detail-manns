@@ -418,7 +418,10 @@ export function QuoteForm() {
               </legend>
               <div className="mt-3 grid grid-cols-2 gap-px border border-paper/20 bg-paper/20">
                 {quoteServiceOptions.map((opt) => (
-                  <label key={opt.value} className={`${choiceClass} ${opt.value === "not-sure" ? "col-span-2" : ""}`}>
+                  <label
+                    key={opt.value}
+                    className={`${choiceClass} ${opt.value === "not-sure" && quoteServiceOptions.length % 2 === 1 ? "col-span-2" : ""}`}
+                  >
                     <input
                       type="checkbox"
                       name="services"

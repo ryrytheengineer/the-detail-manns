@@ -4,9 +4,11 @@ import type { PhotoKey } from "./photos";
 /**
  * Services and prices.
  *
- * Every name, price and "what's included" line here is copied from the
- * price list Josh supplied on 29 November 2026 (see site.ratesAsOf).
- * Nothing is invented. Prices are whole dollars, by vehicle size.
+ * Prices are copied from Josh's 2027 service menu (sent 19 December 2026,
+ * see site.ratesAsOf). They are starting prices: the final quote depends on
+ * the vehicle's size and condition and the services chosen. "What's
+ * included" lines not on the 2027 menu are kept from the 29 November 2026
+ * price list. Nothing is invented. Prices are whole dollars, by vehicle size.
  */
 
 export type Size = "sedan" | "suv" | "truck";
@@ -14,7 +16,7 @@ export type Size = "sedan" | "suv" | "truck";
 export const sizes: { value: Size; label: string }[] = [
   { value: "sedan", label: "Sedan" },
   { value: "suv", label: "SUV" },
-  { value: "truck", label: "Truck" },
+  { value: "truck", label: "Truck / large SUV" },
 ];
 
 /**
@@ -22,7 +24,7 @@ export const sizes: { value: Size; label: string }[] = [
  * ceramic coating are sold together with a detail, so each of their lines
  * says which one it is built on (`base`).
  */
-export type Rate = { name: string; note?: string; base?: "exterior" | "full" } & Record<Size, number>;
+export type Rate = { name: string; note?: string } & Record<Size, number>;
 
 /** An extra with a single price, or a range, as printed on the price list. */
 export type AddOn = { name: string; note?: string; price: string };
@@ -44,8 +46,6 @@ export type Service = {
 
 const ONE_STEP = "Removes light swirls, improves gloss and clarity";
 const TWO_STEP = "Removes moderate to heavy defects for maximum clarity";
-const ONE_STEP_COAT = "For newer or well-maintained paint";
-const TWO_STEP_COAT = "Maximum defect removal and protection";
 
 export const services: Service[] = [
   {
@@ -65,7 +65,7 @@ export const services: Service[] = [
         "Interior windows",
       ],
     },
-    rates: [{ name: "Interior only", sedan: 115, suv: 125, truck: 140 }],
+    rates: [{ name: "Interior detail", sedan: 145, suv: 165, truck: 185 }],
   },
   {
     slug: "exterior",
@@ -84,27 +84,25 @@ export const services: Service[] = [
         "Hand dry for a streak-free finish",
       ],
     },
-    rates: [{ name: "Exterior only", sedan: 115, suv: 125, truck: 140 }],
+    rates: [{ name: "Exterior detail", sedan: 135, suv: 150, truck: 165 }],
   },
   {
     slug: "paint-correction",
     name: "Paint correction",
     summary: "Imperfections levelled out of the paint so it reads clear and deep again.",
-    body: "Correction removes defects from the paint instead of hiding them. Josh is trained in sanding and leveling techniques to safely remove imperfections, improve clarity and restore a smooth, refined finish. It is priced together with an exterior or full detail, in one or two steps.",
+    body: "Correction removes defects from the paint instead of hiding them. Josh is trained in sanding and leveling techniques to safely remove imperfections, improve clarity and restore a smooth, refined finish. It is done in one or two steps, and the final quote depends on the paint's condition and prep.",
     photo: "exteriorBlackSuv",
     clip: "blackPickup",
     rates: [
-      { name: "Exterior detail + 1-step correction", base: "exterior", note: ONE_STEP, sedan: 450, suv: 525, truck: 600 },
-      { name: "Exterior detail + 2-step correction", base: "exterior", note: TWO_STEP, sedan: 650, suv: 775, truck: 875 },
-      { name: "Full detail + 1-step correction", base: "full", note: ONE_STEP, sedan: 575, suv: 650, truck: 725 },
-      { name: "Full detail + 2-step correction", base: "full", note: TWO_STEP, sedan: 775, suv: 900, truck: 1000 },
+      { name: "One-step paint correction", note: ONE_STEP, sedan: 400, suv: 475, truck: 550 },
+      { name: "Two-step paint correction", note: TWO_STEP, sedan: 700, suv: 850, truck: 1000 },
     ],
   },
   {
     slug: "ceramic-coating",
     name: "Ceramic coating",
     summary: "Shield Carbon X, a 5 to 7 year coating, installed over corrected paint.",
-    body: "A ceramic coating adds gloss while protecting the vehicle from UV rays, dirt and environmental contaminants. Josh installs Shield Carbon X, a 5 to 7 year coating, over a one-step or two-step paint correction, together with an exterior or full detail.",
+    body: "A ceramic coating adds gloss while protecting the vehicle from UV rays, dirt and environmental contaminants. Josh installs Shield Carbon X, a 5 to 7 year coating, and every coating includes a one-step paint correction first. The final quote depends on the paint's condition and prep.",
     photo: "exteriorBlackWagon",
     clip: "blueSedan",
     includes: {
@@ -119,10 +117,7 @@ export const services: Service[] = [
       ],
     },
     rates: [
-      { name: "Exterior detail + 1-step + ceramic coat", base: "exterior", note: ONE_STEP_COAT, sedan: 800, suv: 900, truck: 1000 },
-      { name: "Exterior detail + 2-step + ceramic coat", base: "exterior", note: TWO_STEP_COAT, sedan: 1000, suv: 1150, truck: 1300 },
-      { name: "Full detail + 1-step + ceramic coat", base: "full", note: ONE_STEP_COAT, sedan: 900, suv: 1025, truck: 1150 },
-      { name: "Full detail + 2-step + ceramic coat", base: "full", note: TWO_STEP_COAT, sedan: 1100, suv: 1275, truck: 1450 },
+      { name: "5 to 7 year ceramic coating", note: "Includes one-step paint correction", sedan: 1100, suv: 1300, truck: 1500 },
     ],
   },
 ];
@@ -141,20 +136,38 @@ export const fullDetail = {
       "Tires, wheels and trim dressing",
     ],
   },
-  rates: [{ name: "Interior and exterior", sedan: 225, suv: 250, truck: 280 }] as Rate[],
+  rates: [{ name: "Full detail", note: "Interior and exterior", sedan: 260, suv: 290, truck: 325 }] as Rate[],
+};
+
+/** The top package on the 2027 menu. */
+export const premium = {
+  slug: "premium",
+  name: "Premium Detail & Protection",
+  includes: {
+    title: "Included",
+    items: [
+      "Complete interior and exterior detail",
+      "Paint decontamination and clay bar treatment",
+      "Premium paint sealant",
+      "Leather conditioning (if applicable)",
+      "Exterior trim protection",
+      "Door jamb cleaning",
+    ],
+  },
+  rates: [{ name: "Premium Detail & Protection", sedan: 375, suv: 425, truck: 475 }] as Rate[],
 };
 
 /**
  * Maintenance plans: regular, lighter visits after a full detail. Prices
- * per visit are from Josh's updated sheet of 17 December 2026 (they replace
- * the 29 November plan sheet). The same plans are offered to fleets.
+ * per visit are from the 2027 menu. The same plans are offered to fleets.
  */
 export const maintenance = {
   slug: "maintenance",
   plans: [
-    { name: "Weekly", note: "Every week. Ideal for consistently clean vehicles", sedan: 100, suv: 115, truck: 130 },
-    { name: "Monthly", note: "Every 4 weeks. Recommended for daily drivers", sedan: 175, suv: 200, truck: 225 },
-    { name: "Quarterly", note: "Every 3 months. Seasonal vehicle care", sedan: 200, suv: 225, truck: 250 },
+    { name: "Weekly", note: "Every week. Ideal for consistently clean vehicles", sedan: 95, suv: 110, truck: 125 },
+    { name: "Biweekly", note: "Every 2 weeks", sedan: 120, suv: 135, truck: 150 },
+    { name: "Monthly", note: "Every 4 weeks. Recommended for daily drivers", sedan: 160, suv: 180, truck: 200 },
+    { name: "Quarterly", note: "Every 3 months. Seasonal vehicle care", sedan: 235, suv: 265, truck: 300 },
   ] as Rate[],
   /** What a plan gives you, from the 17 December sheet. */
   perks: ["Consistent care", "Convenient mobile service", "Priority scheduling"],
@@ -171,9 +184,12 @@ export const maintenance = {
       "Light spot cleaning",
     ],
   },
+  /** The 2027 menu's line under the plans. */
+  scope: "Designed for regularly maintained vehicles; maintenance visits have a reduced scope compared with deep details.",
   requirements: [
     "An initial full detail at the regular price is required to qualify.",
     "Pricing varies by vehicle size and condition.",
+    "Maintenance members are exempt from the $135 minimum mobile service charge.",
     "Customers must maintain scheduled appointments.",
     "Excessive dirt, pet hair, stains and shampooing may incur additional charges.",
     "A $50 cancellation fee applies with less than 24 hours' notice.",
@@ -196,20 +212,21 @@ export const fleet = {
   pricingNote: "Pricing varies based on vehicle size, condition, number of vehicles and service frequency.",
 };
 
-/** The price list's own note above the add-ons. */
-export const addOnsNote = "Discount price if you choose multiple services.";
+/** The 2027 menu's line above the add-ons. */
+export const addOnsNote = "Customize your detail based on what your vehicle needs.";
 
 export const addOns: AddOn[] = [
-  { name: "Pet hair removal", note: "Depending on condition", price: "$60 – $120" },
-  { name: "Shampoo seats", price: "$100" },
-  { name: "Shampoo carpets", price: "$100" },
-  { name: "Headlight restoration", price: "$130" },
-  { name: "Engine bay cleaning", price: "$75" },
-  { name: "Leather conditioner", price: "$50" },
-  { name: "Paint sealant and wax", note: "Depends on size", price: "$75 and up" },
-  { name: "Ceramic trim coating", price: "$75" },
-  { name: "Wheel coating", note: "Front only", price: "$75" },
-  { name: "Full wheel coating", note: "All 4 wheels", price: "$200" },
+  { name: "Pet hair removal", price: "$75 – $150" },
+  { name: "Seat shampoo", price: "$125 and up" },
+  { name: "Carpet shampoo", price: "$125 and up" },
+  { name: "Headlight restoration", price: "$150" },
+  { name: "Wax or paint sealant", price: "$90 and up" },
+  { name: "Engine bay cleaning", price: "$75 and up" },
+  { name: "Trim restoration", price: "$85 and up" },
+  { name: "Deep door jamb cleaning", price: "$35 – $60" },
+  { name: "Clay bar treatment", price: "$100 and up" },
+  { name: "Excessive dirt surcharge", price: "$50 – $150" },
+  { name: "Aluminum wheel polishing", price: "$75 – $125 a wheel" },
 ];
 
 /** "$1,150" */
@@ -223,24 +240,25 @@ export const fromPrice = (s: { rates: Rate[] }) => `From ${usd(Math.min(...s.rat
  * interior and exterior together are the full detail.
  */
 export const quoteServiceOptions = [
-  ...services.map((s) => ({ value: s.slug, label: s.name, from: fromPrice(s) as string | null })),
+  ...services.slice(0, 2).map((s) => ({ value: s.slug, label: s.name, from: fromPrice(s) as string | null })),
+  { value: premium.slug, label: premium.name, from: fromPrice(premium) as string | null },
+  ...services.slice(2).map((s) => ({ value: s.slug, label: s.name, from: fromPrice(s) as string | null })),
   { value: "not-sure", label: "Not sure yet", from: null as string | null },
 ];
 
 /**
- * What the price list says a combination of services costs for a vehicle
- * size. The list sells them as packages, so the combination is matched to
- * the package it adds up to:
+ * What the 2027 menu says a combination of services starts at for a
+ * vehicle size. The parts are added together:
  *
- *   interior + exterior                  the full detail
- *   paint correction                     comes with an exterior detail
- *   paint correction + interior          comes with a full detail
- *   ceramic coating                      includes correction and an exterior detail
- *   ceramic coating + interior           includes correction and a full detail
+ *   the detail     Premium if chosen (it is a complete interior and
+ *                  exterior detail), else interior + exterior as the full
+ *                  detail, else interior or exterior on its own
+ *   the paint      ceramic coating (it includes a one-step correction),
+ *                  else paint correction, one-step to two-step
  *
- * Returns the lowest and highest matching price (they differ when it
- * depends on a 1-step or 2-step correction) and a few words saying how it
- * was priced. Null when nothing with a listed price is chosen.
+ * Returns the lowest and highest total (they differ when it depends on a
+ * one-step or two-step correction) and a few words saying how it was
+ * priced. Null when nothing with a listed price is chosen.
  */
 export function listedPrice(
   chosen: string[],
@@ -249,37 +267,31 @@ export function listedPrice(
   if (!size) return null;
   const has = (slug: string) => chosen.includes(slug);
   const rates = (slug: string) => services.find((s) => s.slug === slug)?.rates ?? [];
-  const interior = has("interior");
-  const base = interior ? "full" : "exterior";
-  const withDetail = interior ? "with a full detail" : "with an exterior detail";
+  const parts: string[] = [];
+  let min = 0;
+  let max = 0;
+  const add = (lines: Rate[], words: string) => {
+    const prices = lines.map((r) => r[size]);
+    min += Math.min(...prices);
+    max += Math.max(...prices);
+    parts.push(words);
+  };
 
-  let lines: Rate[];
-  let basis: string;
-  if (has("ceramic-coating")) {
-    lines = rates("ceramic-coating").filter((r) => r.base === base);
-    basis = `ceramic coating ${withDetail}, over a 1-step or 2-step correction`;
-  } else if (has("paint-correction")) {
-    lines = rates("paint-correction").filter((r) => r.base === base);
-    basis = `1-step or 2-step correction ${withDetail}`;
-  } else if (interior && has("exterior")) {
-    lines = fullDetail.rates;
-    basis = "interior and exterior together are the full detail";
-  } else if (interior) {
-    lines = rates("interior");
-    basis = "interior only";
-  } else if (has("exterior")) {
-    lines = rates("exterior");
-    basis = "exterior only";
-  } else {
-    return null;
-  }
-  const prices = lines.map((r) => r[size]);
-  return { min: Math.min(...prices), max: Math.max(...prices), basis };
+  if (has(premium.slug)) add(premium.rates, "Premium Detail & Protection");
+  else if (has("interior") && has("exterior")) add(fullDetail.rates, "interior and exterior together are the full detail");
+  else if (has("interior")) add(rates("interior"), "interior detail");
+  else if (has("exterior")) add(rates("exterior"), "exterior detail");
+
+  if (has("ceramic-coating")) add(rates("ceramic-coating"), "ceramic coating, which includes a one-step correction");
+  else if (has("paint-correction")) add(rates("paint-correction"), "one-step or two-step correction");
+
+  if (!parts.length) return null;
+  return { min, max, basis: `${parts.join(", plus ")}; starting prices` };
 }
 
-/** "$125", or "$525 to $900" when it depends on the package. */
+/** "From $260", or "From $400 to $700" when it depends on the correction. */
 export function listedPriceText(chosen: string[], size: Size | ""): string | null {
   const p = listedPrice(chosen, size);
   if (!p) return null;
-  return p.min === p.max ? usd(p.min) : `${usd(p.min)} to ${usd(p.max)}`;
+  return p.min === p.max ? `From ${usd(p.min)}` : `From ${usd(p.min)} to ${usd(p.max)}`;
 }

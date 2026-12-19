@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
-import { addOns, addOnsNote, fullDetail, maintenance, services } from "@/data/services";
+import { addOns, addOnsNote, fullDetail, maintenance, premium, services } from "@/data/services";
 import { Action, TextLink } from "@/components/Action";
 import { Photo } from "@/components/Photo";
 import { Policies } from "@/components/Policies";
@@ -32,8 +32,8 @@ export default function ServicesPage() {
         <div className="gutter grid gap-8 md:grid-cols-12 md:items-end">
           <h1 className="display display-hero text-paper md:col-span-8">The work, and what it costs.</h1>
           <p className="lead max-w-[38ch] text-silver md:col-span-4">
-            Every price, by vehicle size, from the {site.ratesAsOf} price list. {site.policies.condition} Booking
-            takes a ${site.deposit.amount} deposit, which comes off the price.
+            Every price, by vehicle size. {site.policies.condition} There is a {site.policies.minimum.charge}{" "}
+            minimum mobile service charge. Booking takes a ${site.deposit.amount} deposit, which comes off the price.
           </p>
         </div>
       </section>
@@ -90,13 +90,32 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section id={premium.slug} className="room-sm border-t border-line bg-graphite text-paper">
+        <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <h2 className="display display-lg">{premium.name}.</h2>
+            <p className="mt-6 max-w-[40ch] text-silver">
+              The full detail, taken further: the paint decontaminated and clayed, then sealed, with the trim
+              protected and the leather conditioned.
+            </p>
+          </div>
+          <div className="flex flex-col gap-10 md:col-span-6 md:col-start-7">
+            <PriceTable caption="Premium Detail & Protection prices" rates={premium.rates} />
+            <Included {...premium.includes} />
+            <Action href={`/contact?service=${premium.slug}#quote`} variant="solid-light" className="self-start">
+              Book Premium Detail & Protection
+            </Action>
+          </div>
+        </div>
+      </section>
+
       <section id={maintenance.slug} className="room-sm border-t border-line bg-graphite text-paper">
         <div className="gutter grid gap-x-12 gap-y-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <h2 className="display display-lg">Maintenance plans.</h2>
             <p className="mt-6 max-w-[40ch] text-silver">
               Regular visits that keep a detailed car that way, priced per visit. Maintenance is a lighter service
-              than a full detail, and every plan starts with one. {maintenance.perks.join(", ")}.
+              than a full detail, and every plan starts with one. {maintenance.perks.join(", ")}. {maintenance.scope}
             </p>
             <p className="mt-4 max-w-[40ch] text-silver">
               Running more than one vehicle for a business?{" "}
@@ -129,7 +148,8 @@ export default function ServicesPage() {
           <div className="md:col-span-5">
             <h2 className="display display-lg">Add-ons.</h2>
             <p className="mt-6 max-w-[40ch] text-silver">
-              Extras that can be added to any detail. {addOnsNote} Mention the ones you want when you book.
+              {addOnsNote} Extras can be added to any detail; mention the ones you want when you book. Prices are
+              starting prices or ranges.
             </p>
           </div>
           <table className="w-full border-collapse self-start text-left text-[0.9375rem] md:col-span-6 md:col-start-7">
