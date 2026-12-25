@@ -1,5 +1,6 @@
 import { bookedDate, DEPOSIT_KIND, depositsOn, listSessionsSince, wasRefunded } from "./stripe";
 import { site } from "@/config/site";
+import { emailBooking, needsEmail } from "./notify";
 
 /**
  * Days already held by a deposit.
@@ -22,13 +23,16 @@ export async function heldDates(from: string, to: string): Promise<string[]> {
   const since = now - (site.booking.windowDays + 2) * 86_400;
   try {
     const held = new Set<string>();
-    for (const s of await listSessionsSince(since)) {
+    const sessions = await listSessionsSince(since);
+    for (const s of sessions) {
       const date = bookedDate(s);
       if (s.metadata?.kind !== DEPOSIT_KIND || !date) continue;
       const paid = s.status === "complete" && s.payment_status === "paid" && !wasRefunded(s);
       const paying = s.status === "open" && s.expires_at > now;
       if (paid || paying) held.add(date);
     }
+    // Email Josh any paid booking he has not been emailed about yet (see notify.ts).
+    await Promise.allSettled(sessions.filter(needsEmail).map(emailBooking));
     memo = { at: Date.now(), dates: [...held] };
     return memo.dates.filter((d) => d >= from && d <= to);
   } catch (err) {

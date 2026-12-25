@@ -40,7 +40,7 @@ export type CheckoutSession = {
   payment_intent?:
     | string
     | null
-    | { metadata?: Record<string, string> | null; latest_charge?: string | null | { refunded?: boolean } };
+    | { id?: string; metadata?: Record<string, string> | null; latest_charge?: string | null | { refunded?: boolean } };
 };
 
 /** Stripe takes nested values as form fields: a[b][0][c]=1 */
@@ -142,7 +142,23 @@ export async function createDepositSession(b: Booking, origin: string): Promise<
 }
 
 export function getSession(id: string): Promise<CheckoutSession> {
-  return stripe<CheckoutSession>("GET", `/v1/checkout/sessions/${encodeURIComponent(id)}`);
+  return stripe<CheckoutSession>("GET", `/v1/checkout/sessions/${encodeURIComponent(id)}`, {
+    expand: ["payment_intent"],
+  });
+}
+
+/** Note on the payment that Josh has been emailed about this booking, so he is emailed once. */
+export async function markNotified(s: CheckoutSession): Promise<void> {
+  const pi = typeof s.payment_intent === "string" ? s.payment_intent : null;
+  const id = pi ?? (s.payment_intent && typeof s.payment_intent !== "string" ? (s.payment_intent as { id?: string }).id : null);
+  if (!id) return;
+  await stripe("POST", `/v1/payment_intents/${encodeURIComponent(id)}`, { metadata: { josh_emailed: "yes" } });
+}
+
+/** Whether Josh has already been emailed about this booking. */
+export function wasNotified(s: CheckoutSession): boolean {
+  const pi = s.payment_intent;
+  return Boolean(pi && typeof pi !== "string" && pi.metadata?.josh_emailed === "yes");
 }
 
 /** Every Checkout Session created since `since` (Unix seconds), newest first. */

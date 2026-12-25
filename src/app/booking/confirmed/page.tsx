@@ -5,6 +5,7 @@ import { ClearSavedBooking } from "@/components/ClearSavedBooking";
 import { site } from "@/config/site";
 import { longDate } from "@/lib/booking";
 import { depositPolicy } from "@/lib/policy";
+import { emailBooking } from "@/lib/notify";
 import { DEPOSIT_KIND, depositsOn, getSession, type CheckoutSession } from "@/lib/stripe";
 
 export const metadata: Metadata = {
@@ -89,6 +90,7 @@ async function Outcome({ searchParams }: { searchParams: Search }) {
     );
   }
 
+  await emailBooking(session);
   const m = session.metadata ?? {};
   const email = session.customer_details?.email ?? session.customer_email;
   const amount = session.amount_total != null ? `$${(session.amount_total / 100).toFixed(2).replace(/\.00$/, "")}` : `$${site.deposit.amount}`;
