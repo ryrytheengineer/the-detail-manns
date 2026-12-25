@@ -45,22 +45,24 @@ export function todayIn(timeZone: string, now = new Date()): string {
   return parts; // en-CA formats as YYYY-MM-DD
 }
 
-type Stamp = { date: string; allDay: boolean };
+type Stamp = { date: string; allDay: boolean; /** Exactly 00:00:00 local time (always true for all-day dates). */ midnight: boolean };
 
 /** Reads DTSTART / DTEND / EXDATE / UNTIL values into a local calendar date. */
 function readStamp(value: string, params: string, timeZone: string): Stamp | null {
   const m = value.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/);
   if (!m) return null;
   const [, y, mo, d, hh, mi, ss, z] = m;
-  if (!hh) return { date: `${y}-${mo}-${d}`, allDay: true };
+  if (!hh) return { date: `${y}-${mo}-${d}`, allDay: true, midnight: true };
   if (z) {
     // UTC time: convert to the business time zone before taking the date.
+    // Google writes every timed event this way, so local midnight arrives as e.g. 05:00Z.
     const at = new Date(Date.UTC(+y, +mo - 1, +d, +hh, +mi, +ss));
-    return { date: todayIn(timeZone, at), allDay: false };
+    const clock = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(at);
+    return { date: todayIn(timeZone, at), allDay: false, midnight: clock === "00:00:00" };
   }
-  // Floating or TZID time: the written date is already the local date.
+  // Floating or TZID time: the written date and time are already local.
   void params;
-  return { date: `${y}-${mo}-${d}`, allDay: false };
+  return { date: `${y}-${mo}-${d}`, allDay: false, midnight: `${hh}${mi}${ss}` === "000000" };
 }
 
 type Event = {
@@ -91,7 +93,7 @@ function parseEvents(ics: string, timeZone: string): Event[] {
         let endDate = start.date;
         if (end) {
           // All-day DTEND is exclusive. A timed event ending exactly at midnight also stops the day before.
-          const endsAtMidnight = !end.allDay && /T000000/.test(de!.value);
+          const endsAtMidnight = !end.allDay && end.midnight;
           endDate = end.allDay || endsAtMidnight ? fromUtc(utc(end.date) - DAY) : end.date;
           if (utc(endDate) < utc(start.date)) endDate = start.date;
         }
