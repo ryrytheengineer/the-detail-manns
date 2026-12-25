@@ -19,6 +19,8 @@ export type Booking = {
   addOns: string[];
   /** Chosen day, "YYYY-MM-DD". */
   date: string;
+  /** Chosen start time, one of site.booking.startTimes, e.g. "9:00 AM". */
+  time: string;
   /** Where the vehicle will be: address or ZIP, used to check the travel radius. */
   location: string;
   details: string;
@@ -30,7 +32,7 @@ export type Booking = {
 export type BookingField = keyof Booking;
 
 /** Where the browser keeps a half-filled booking, so a reload does not lose it. */
-export const BOOKING_STORAGE_KEY = "tdm.booking.v4";
+export const BOOKING_STORAGE_KEY = "tdm.booking.v5";
 
 export const emptyBooking: Booking = {
   name: "",
@@ -41,6 +43,7 @@ export const emptyBooking: Booking = {
   services: [],
   addOns: [],
   date: "",
+  time: "",
   location: "",
   details: "",
   acknowledged: "",
@@ -57,6 +60,7 @@ const LIMITS: Record<TextField, number> = {
   vehicle: 120,
   size: 10,
   date: 10,
+  time: 12,
   location: 300,
   details: 490,
   acknowledged: 3,
@@ -102,6 +106,7 @@ export function validateBooking(f: Booking): Partial<Record<BookingField, string
   if (!f.services.length) e.services = "Choose at least one service. “Not sure yet” is fine.";
   if (!sizes.some((s) => s.value === f.size)) e.size = "Choose the size of the vehicle. It sets the price.";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) e.date = "Choose an open day on the calendar.";
+  if (!site.booking.startTimes.includes(f.time)) e.time = "Choose a start time.";
   if (!f.location.trim()) e.location = "Enter the address or ZIP code where the vehicle will be.";
   if (f.acknowledged !== "yes") e.acknowledged = "Tick the box to confirm the vehicle will be emptied first.";
   if (f.agreed !== "yes") e.agreed = "Tick the box to agree to the deposit terms.";

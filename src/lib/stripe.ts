@@ -76,6 +76,7 @@ function details(b: Booking): Record<string, string> {
   return {
     kind: DEPOSIT_KIND,
     date: b.date,
+    start_time: b.time,
     service: servicesLabel(b.services),
     add_ons: b.addOns.join(", ") || "None",
     size: sizeLabel(b.size),
@@ -108,7 +109,7 @@ export async function createDepositSession(b: Booking, origin: string): Promise<
           currency,
           unit_amount: amount * 100,
           product_data: {
-            name: `Booking deposit: ${longDate(b.date)}`,
+            name: `Booking deposit: ${longDate(b.date)}, starting ${b.time}`,
             description: `${what}. ${b.vehicle}. The deposit comes off the final price.`,
           },
         },
@@ -117,7 +118,20 @@ export async function createDepositSession(b: Booking, origin: string): Promise<
     custom_text: { submit: { message: depositPolicy().terms } },
     metadata: meta,
     payment_intent_data: {
-      description: `Deposit for ${what} on ${b.date} (${b.vehicle})`,
+      // Josh sees this first on the payment in Stripe (dashboard, app and payment emails), so it carries the whole booking.
+      description: [
+        `${longDate(b.date)}, ${b.time}`,
+        what,
+        b.vehicle,
+        b.name,
+        b.phone || b.email,
+        b.location,
+        b.addOns.length ? `Add-ons: ${b.addOns.join(", ")}` : null,
+        b.details ? `Notes: ${b.details}` : null,
+      ]
+        .filter(Boolean)
+        .join(" · ")
+        .slice(0, 900),
       receipt_email: b.email,
       metadata: meta,
     },

@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import { site } from "@/config/site";
+import { getRating } from "@/lib/rating";
 import { Action } from "./Action";
 import { HeroReel } from "./HeroReel";
 import { Stripes } from "./Stripes";
@@ -19,7 +20,8 @@ const DISSOLVE =
  * the van's striping is drawn across the bottom edge. All of it is CSS
  * (see "Motion" in globals.css) and is skipped for reduced motion.
  */
-export function Hero() {
+export async function Hero() {
+  const rating = await getRating();
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink md:min-h-[max(100svh,40rem)]">
       <div className={`grain fade absolute inset-x-0 top-0 h-[64svh] md:h-[90%] ${DISSOLVE}`}>
@@ -56,7 +58,7 @@ export function Hero() {
               </a>
             )}
             <a
-              href={site.rating.url}
+              href={rating.url}
               target="_blank"
               rel="noopener noreferrer"
               className="tap inline-flex items-baseline gap-2 self-center text-[0.9375rem] text-paper/75 transition-colors duration-300 hover:text-paper sm:self-auto"
@@ -65,7 +67,7 @@ export function Hero() {
                 ★
               </span>
               <span>
-                <span className="text-paper">{site.rating.value}</span> from {site.rating.count} {site.rating.source}{" "}
+                <span className="text-paper">{rating.value}</span> from {rating.count} {rating.source}{" "}
                 reviews
               </span>
             </a>

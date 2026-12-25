@@ -17,7 +17,7 @@ export function bookingMailto(b: Booking): string {
     `Services: ${servicesLabel(b.services)}`,
     b.addOns.length ? `Add-ons: ${b.addOns.join(", ")}` : null,
     `Listed price: ${listedPriceText(b.services, b.size) ?? "To be quoted"}${b.addOns.length ? ", plus add-ons" : ""}`,
-    `Requested day: ${b.date ? longDate(b.date) : "No preference given"}`,
+    `Requested day: ${b.date ? longDate(b.date) : "No preference given"}${b.time ? `, starting ${b.time}` : ""}`,
     `Vehicle location: ${b.location}`,
     `Will empty the vehicle first: ${b.acknowledged === "yes" ? "Yes" : "No"}`,
     `Deposit: not paid online ($${site.deposit.amount} due to hold the day)`,

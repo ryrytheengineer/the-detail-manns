@@ -1,10 +1,10 @@
-import { site } from "@/config/site";
+import { getRating } from "@/lib/rating";
 import { reviews } from "@/data/content";
 import { TextLink } from "./Action";
 
 /** What customers say: the Google rating as a sentence, and the excerpts on file, word for word. */
-export function Reviews() {
-  const { rating } = site;
+export async function Reviews() {
+  const rating = await getRating();
   return (
     <section className="room bg-ink text-paper">
       <div className="gutter grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">

@@ -59,15 +59,16 @@ export const site = {
   },
 
   /**
-   * Static snapshot, not a live feed. Update `count` and `asOf` together, or
-   * replace with a Google Places integration later.
+   * Snapshot used when the live Google rating is not available (see
+   * src/lib/rating.ts and GOOGLE_PLACES_API_KEY). Update `count` and `asOf`
+   * together.
    */
   rating: {
     value: "5.0",
-    count: 119,
+    count: 121,
     source: "Google",
     url: "https://maps.google.com/maps?cid=15539817637607882755",
-    asOf: "November 2026",
+    asOf: "December 2026",
   },
 
   /** Prices come from the price list Josh supplied on 29 November 2026. */
@@ -110,6 +111,8 @@ export const site = {
     windowDays: 60,
     /** Extra closed days, as "YYYY-MM-DD" (holidays, time off not on the calendar). */
     closedDates: [] as string[],
+    /** Start times a customer can pick for their day. TODO: confirm with Josh. */
+    startTimes: ["8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"] as string[],
   },
 
   /**

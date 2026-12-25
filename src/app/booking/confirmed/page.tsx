@@ -93,7 +93,7 @@ async function Outcome({ searchParams }: { searchParams: Search }) {
   const email = session.customer_details?.email ?? session.customer_email;
   const amount = session.amount_total != null ? `$${(session.amount_total / 100).toFixed(2).replace(/\.00$/, "")}` : `$${site.deposit.amount}`;
   const rows: [string, string][] = [
-    ["Day", m.date ? longDate(m.date) : ""],
+    ["Day", m.date ? `${longDate(m.date)}${m.start_time ? `, starting ${m.start_time}` : ""}` : ""],
     ["Services", [m.service, m.size].filter(Boolean).join(", ")],
     ["Add-ons", m.add_ons && m.add_ons !== "None" ? m.add_ons : ""],
     ["Vehicle", m.vehicle ?? ""],

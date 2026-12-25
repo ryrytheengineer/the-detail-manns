@@ -29,7 +29,7 @@ const deposit = `$${site.deposit.amount}`;
  */
 const STEPS: { title: string; heading: string; fields: BookingField[] }[] = [
   { title: "The car", heading: "Which services, and which car?", fields: ["services", "size", "vehicle"] },
-  { title: "Day and place", heading: "When, and where will the car be?", fields: ["date", "location"] },
+  { title: "Day and place", heading: "When, and where will the car be?", fields: ["date", "time", "location"] },
   {
     title: "Deposit",
     heading: "Your details, then the deposit.",
@@ -238,7 +238,7 @@ export function QuoteForm() {
     [fields.services.length > 1 ? "Services" : "Service", [service, size].filter(Boolean).join(", ")],
     ...(fields.addOns.length ? ([["Add-ons", fields.addOns.join(", ")]] as [string, string][]) : []),
     ["Listed price", listed ? `${listed}${extras}` : "Josh will quote it"],
-    ["Day", fields.date ? longDate(fields.date) : ""],
+    ["Day", fields.date ? `${longDate(fields.date)}${fields.time ? `, starting ${fields.time}` : ""}` : ""],
     ["Due now", `${deposit} deposit, taken off the price`],
   ];
 
@@ -264,6 +264,7 @@ export function QuoteForm() {
               ["Add-ons", fields.addOns.join(", ") || "None"],
               ["Listed price", listed ? `${listed}${extras}` : "To be quoted"],
               ["Day", longDate(fields.date)],
+              ["Start time", fields.time],
               ["Location", fields.location],
               ["Details", fields.details || "None"],
             ] as const
@@ -570,6 +571,29 @@ export function QuoteForm() {
                 The day is held once the {deposit} deposit is paid in the next step.
               </p>
             </div>
+            <fieldset aria-describedby={show("time") ? "q-time-err" : undefined}>
+              <legend className="text-[0.875rem] text-paper/70">Start time</legend>
+              <div className="mt-3 grid grid-cols-3 gap-px border border-paper/20 bg-paper/20">
+                {site.booking.startTimes.map((t) => (
+                  <label key={t} className={`${choiceClass} items-center`}>
+                    <input
+                      type="radio"
+                      name="time"
+                      value={t}
+                      checked={fields.time === t}
+                      onChange={(e) => choose("time", e.target.value)}
+                      className="sr-only"
+                    />
+                    {t}
+                  </label>
+                ))}
+              </div>
+              {show("time") && (
+                <p id="q-time-err" className="mt-2 text-[0.875rem] text-alert">
+                  {show("time")}
+                </p>
+              )}
+            </fieldset>
             <div>
               {field("location", "Where the vehicle will be", {
                 placeholder: "Street address or ZIP code",
